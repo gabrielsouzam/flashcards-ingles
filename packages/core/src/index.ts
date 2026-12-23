@@ -1,3 +1,4 @@
+export { parseBackup } from './backup';
 export { checkAnswer, suggestRating } from './answer';
 export type { AnswerResult } from './answer';
 export {
@@ -18,12 +19,22 @@ export { buildReviewQueue, getNextReviewDate } from './review-queue';
 export type { QueueInput, QueueItem, QueueWord, ReviewQueue } from './review-queue';
 export { previewReview, scheduleReview } from './scheduler';
 export type { ReviewContext } from './scheduler';
+export { BackupSchema, RestoreResultSchema } from './schemas/backup';
+export type { Backup, BackupWord, RestoreResult } from './schemas/backup';
+export { HABIT_KINDS } from './schemas/habit';
+export type { HabitKind } from './schemas/habit';
+export {
+  DEFAULT_NEW_CARDS_PER_DAY,
+  MAX_NEW_CARDS_PER_DAY,
+  MIN_NEW_CARDS_PER_DAY,
+  SettingsSchema,
+} from './schemas/settings';
+export type { Settings } from './schemas/settings';
 export { ApiErrorSchema, SessionSchema } from './schemas/api';
 export type { ApiErrorBody, Session } from './schemas/api';
 export { CARD_KINDS, CARD_STATES, CardScheduleSchema, REVIEW_RATINGS } from './schemas/cards';
 export type { CardKind, CardSchedule, CardState, ReviewRating } from './schemas/cards';
 export {
-  DEFAULT_NEW_CARDS_PER_DAY,
   ReviewAnswerResultSchema,
   ReviewAnswerSchema,
   ReviewSessionSchema,
@@ -45,4 +56,11 @@ export {
 export type { ImportedWord, ImportRequest, ImportResult, Word, WordContent } from './schemas/words';
 export { splitSentence } from './sentence';
 export type { SentenceParts } from './sentence';
-export { formatCount, formatLesson, formatLongDate, formatUpcomingDate } from './text';
+export {
+  formatCount,
+  formatDueDate,
+  formatLesson,
+  formatLongDate,
+  formatUpcomingDate,
+} from './text';
+export { searchWords } from './word-search';

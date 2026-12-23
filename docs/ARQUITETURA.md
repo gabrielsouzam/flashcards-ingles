@@ -10,7 +10,7 @@ src/client  --HTTP-->  src/worker  -->  D1
 
 - **`packages/core`**: regras e schemas Zod dos contratos da API. Não importa React, Hono, Node nem Drizzle. Data atual e aleatoriedade chegam por parâmetro.
 - **`src/worker`**: a rota valida a entrada com o schema, chama o repositório e o core, e responde. Quando a rota junta várias consultas com regras do core, isso fica num serviço (`services`), como a revisão. Só os repositórios (`db/repositories`) consultam o banco. Toda resposta de erro é `{ message }` em português, pronta para a tela.
-- **`src/client`**: `App` -> `features` -> `components` e `lib` -> `@flashcards/core`. Uma feature não importa de outra; de fora dela, só se usa o `index.ts`. Toda chamada à API passa por `request` (`lib/api/client.ts`), que valida a resposta; `useRequest` busca o dado de uma tela. As rotas usam `wouter`, e os caminhos ficam em `lib/paths.ts`.
+- **`src/client`**: `App` -> `features` -> `components` e `lib` -> `@flashcards/core`. Uma feature não importa de outra; de fora dela, só se usa o `index.ts`. Toda chamada à API passa por `request` (`lib/api/client.ts`), que valida a resposta; `useRequest` busca o dado de uma tela e `useAction` cuida de uma gravação (uma por vez, com o erro). As rotas usam `wouter`, e os caminhos ficam em `lib/paths.ts`.
 
 O lint verifica essas regras (`apps/web/eslint.config.js`), e `eslint.config.test.ts` testa o lint. Feature nova entra na lista `FEATURES`.
 
@@ -58,6 +58,16 @@ A mesma palavra pode existir duas vezes, com sentidos diferentes: não crie índ
 | `DELETE /api/revisao/respostas/:id` | desfaz, se for a última resposta do cartão, e devolve a sessão com ele |
 
 A fila é montada de novo a cada pedido; a tela não guarda uma cópia. A resposta leva o `reps` do cartão mostrado: se ele já mudou em outra aba, a API responde 409 e a tela recarrega; repetir a mesma nota só confirma a que foi gravada. A checagem vem antes da gravação, fora da transação: duas abas no mesmo instante ainda poderiam gravar duas respostas.
+
+## Rotas de ajustes e backup
+
+| rota                         | faz                                                             |
+| ---------------------------- | --------------------------------------------------------------- |
+| `GET` e `PUT /api/ajustes`   | cartões novos por dia, de 1 a 100                               |
+| `GET /api/backup`            | tudo do usuário: palavras, cartões, respostas, hábito e ajustes |
+| `POST /api/backup/restaurar` | grava o arquivo, tudo ou nada; 409 se a conta já tiver palavras |
+
+O arquivo segue `BackupSchema` e não leva ids nem o usuário. Dado novo do usuário precisa entrar no schema, na leitura e na restauração (`repositories/backup.ts`); se o formato antigo deixar de servir, suba o `version`. As linhas vão em JSON, 500 por comando, para caber nos limites do D1.
 
 ## Login
 

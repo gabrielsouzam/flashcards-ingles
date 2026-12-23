@@ -13,6 +13,11 @@ export class ApiError extends Error {
   }
 }
 
+/** Com resposta de erro da API, nada foi gravado. Sem resposta válida, não dá para saber. */
+export function isRejected(cause: unknown): boolean {
+  return cause instanceof ApiError && cause.status >= 400;
+}
+
 type RequestOptions<T> = {
   schema: z.ZodType<T>;
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';

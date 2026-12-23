@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { ReviewAnswerResultSchema, ReviewSessionSchema } from '@flashcards/core';
-import type { ReviewCard, ReviewRating, ReviewSession } from '@flashcards/core';
+import type { ReviewCard, ReviewRating } from '@flashcards/core';
 
 import { ApiError, request } from '@/lib/api/client';
-import { getErrorMessage, useRequest } from '@/lib/api/useRequest';
+import { useAction } from '@/lib/api/useAction';
+import { useRequest } from '@/lib/api/useRequest';
 
 export type AnsweredCard = Pick<ReviewCard, 'wordId' | 'kind' | 'term'> & {
   reviewId: number;
@@ -19,35 +20,19 @@ function isOutdated(cause: unknown): boolean {
 
 /** Fila do servidor, uma resposta por vez, com as respostas desta sessão para desfazer. */
 export function useReviewSession() {
-  const initial = useRequest('/revisao', ReviewSessionSchema);
-  const [updatedSession, setUpdatedSession] = useState<ReviewSession | null>(null);
+  const { data: session, error, reload, setData } = useRequest('/revisao', ReviewSessionSchema);
+  const { run, isRunning, error: actionError } = useAction();
   const [answeredCards, setAnsweredCards] = useState<AnsweredCard[]>([]);
-  const [actionError, setActionError] = useState<string | null>(null);
-  /** Evita gravar duas vezes com um clique duplo. */
-  const isLocked = useRef(false);
-  const [isSending, setIsSending] = useState(false);
 
-  const session = updatedSession ?? initial.data;
-  const remainingCount = session ? session.newCount + session.reviewCount : 0;
-
-  async function send(action: () => Promise<void>) {
-    if (isLocked.current) return;
-    isLocked.current = true;
-    setIsSending(true);
-    setActionError(null);
-    try {
-      await action();
-    } catch (cause) {
-      setActionError(getErrorMessage(cause));
-      if (isOutdated(cause)) {
-        setUpdatedSession(null);
-        initial.reload();
+  const send = (action: () => Promise<void>) =>
+    run(async () => {
+      try {
+        await action();
+      } catch (cause) {
+        if (isOutdated(cause)) reload();
+        throw cause;
       }
-    } finally {
-      isLocked.current = false;
-      setIsSending(false);
-    }
-  }
+    });
 
   const answer = (card: ReviewCard, rating: ReviewRating) =>
     send(async () => {
@@ -57,7 +42,7 @@ export function useReviewSession() {
         method: 'POST',
         body: { wordId, kind, reps, rating },
       });
-      setUpdatedSession(nextSession);
+      setData(nextSession);
       setAnsweredCards((cards) => [
         ...cards,
         { reviewId, wordId, kind, term, interval: intervals[rating] },
@@ -76,7 +61,7 @@ export function useReviewSession() {
           schema: ReviewSessionSchema,
           method: 'DELETE',
         });
-        setUpdatedSession(previousSession);
+        setData(previousSession);
         removeLast();
       } catch (cause) {
         if (isOutdated(cause)) removeLast();
@@ -87,11 +72,11 @@ export function useReviewSession() {
   return {
     session,
     answeredCards,
-    remainingCount,
-    loadError: session ? null : initial.error,
+    remainingCount: session ? session.newCount + session.reviewCount : 0,
+    loadError: error,
     actionError,
-    isSending,
-    reload: initial.reload,
+    isSending: isRunning,
+    reload,
     answer,
     undo,
   };

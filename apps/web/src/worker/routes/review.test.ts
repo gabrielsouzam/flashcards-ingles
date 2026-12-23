@@ -14,7 +14,6 @@ function setup(schedule: CardSchedule | null = null) {
     listQueueWords: vi.fn<ReviewRepository['listQueueWords']>(() =>
       Promise.resolve([{ id: 3, recognize: schedule, produce: null }]),
     ),
-    getNewCardsPerDay: () => Promise.resolve(10),
     findWord: () =>
       Promise.resolve({
         term: 'spread',
@@ -35,6 +34,10 @@ function setup(schedule: CardSchedule | null = null) {
       findById: () => Promise.resolve(user),
     }),
     createReviews: () => repository,
+    createSettings: () => ({
+      get: () => Promise.resolve({ newCardsPerDay: 10 }),
+      save: () => Promise.resolve(),
+    }),
     getNow: () => new Date('2026-12-23T15:00:00Z'),
   });
   const env = { DEV_EMAIL: 'dev@local.test' } as unknown as AppEnv['Bindings'];

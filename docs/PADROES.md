@@ -52,6 +52,8 @@ Termo novo entra aqui antes de entrar no código.
 | resposta gravada          | review, reviewedAt                   |
 | título ou link            | source                               |
 | ajustes                   | settings                             |
+| backup, restaurar         | backup, restore                      |
+| busca                     | search, query                        |
 | repetida                  | duplicate                            |
 | palavra a atualizar       | targetId, existingWordId             |
 | hábito diário             | habit (`video`, `podcast`)           |

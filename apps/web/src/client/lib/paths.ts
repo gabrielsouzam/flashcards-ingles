@@ -3,6 +3,7 @@ export const PATHS = {
   words: '/palavras',
   import: '/importar',
   review: '/revisao',
+  settings: '/ajustes',
 } as const;
 
 export const COPY_BLOCKED_PARAM = 'copia-bloqueada';

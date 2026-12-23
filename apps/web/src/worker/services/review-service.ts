@@ -19,6 +19,7 @@ import type {
 } from '@flashcards/core';
 
 import type { CardReference, ReviewRepository } from '../db/repositories/reviews';
+import type { SettingsRepository } from '../db/repositories/settings';
 
 export type AnswerOutcome =
   | { status: 'saved'; result: ReviewAnswerResult }
@@ -26,7 +27,13 @@ export type AnswerOutcome =
   /** O cartão mudou desde que foi mostrado: outra aba ou outro aparelho. */
   | { status: 'outdated' };
 
-export function createReviewService(repository: ReviewRepository, now: Date) {
+type ReviewServiceDependencies = {
+  repository: ReviewRepository;
+  settings: SettingsRepository;
+  now: Date;
+};
+
+export function createReviewService({ repository, settings, now }: ReviewServiceDependencies) {
   const today = toLocalDate(now);
 
   const toContext = ({ wordId, kind }: CardReference, schedule: CardSchedule | null) =>
@@ -54,9 +61,9 @@ export function createReviewService(repository: ReviewRepository, now: Date) {
 
   /** `preferredCard` vem primeiro, se estiver na fila: é o cartão que acabou de ser desfeito. */
   async function getSession(userId: number, preferredCard?: CardReference): Promise<ReviewSession> {
-    const [words, newCardsPerDay] = await Promise.all([
+    const [words, { newCardsPerDay }] = await Promise.all([
       repository.listQueueWords(userId),
-      repository.getNewCardsPerDay(userId),
+      settings.get(userId),
     ]);
     const { items, newCount, reviewCount } = buildReviewQueue({
       words,

@@ -2,8 +2,6 @@ import { z } from 'zod';
 
 import { CARD_KINDS, REVIEW_RATINGS } from './cards';
 
-export const DEFAULT_NEW_CARDS_PER_DAY = 10;
-
 /** Identifica o cartão e quantas vezes ele já foi respondido, para recusar resposta repetida. */
 const CardReferenceSchema = z.object({
   wordId: z.number().int().positive(),

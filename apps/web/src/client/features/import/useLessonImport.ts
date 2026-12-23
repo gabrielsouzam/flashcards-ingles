@@ -10,19 +10,13 @@ import {
 } from '@flashcards/core';
 import type { ImportPreviewItem, ImportResult, StrayLine } from '@flashcards/core';
 
-import { ApiError, request } from '@/lib/api/client';
+import { isRejected, request } from '@/lib/api/client';
 import { getErrorMessage } from '@/lib/api/useRequest';
-
-import { readTextFile } from './read-text-file';
+import { readTextFile } from '@/lib/read-text-file';
 
 export type LessonPreview = { items: ImportPreviewItem[]; strayLines: StrayLine[] };
 
 type Activity = 'idle' | 'loading-preview' | 'importing';
-
-/** Com resposta de erro da API, nada foi gravado. Sem resposta válida, não dá para saber. */
-function isImportRejected(cause: unknown): boolean {
-  return cause instanceof ApiError && cause.status >= 400;
-}
 
 /** Texto da aula, prévia e envio. Mudar o texto descarta a prévia. */
 export function useLessonImport() {
@@ -98,7 +92,7 @@ export function useLessonImport() {
       setResult(imported);
     } catch (cause) {
       const message = getErrorMessage(cause);
-      if (isImportRejected(cause)) {
+      if (isRejected(cause)) {
         setError(message);
       } else {
         // Repetir às cegas poderia criar tudo em dobro; a nova prévia mostra o que já existe.

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { SubmitEvent } from 'react';
 
 import { checkAnswer, splitSentence, suggestRating } from '@flashcards/core';
@@ -41,7 +41,8 @@ export function ReviewCardForm({ card, error, isSending, onRate }: ReviewCardFor
   const isProduce = card.kind === 'produce';
   const isTyping = isProduce && result === null;
 
-  useEffect(() => {
+  // Antes da pintura, para nenhuma tecla cair fora do lugar.
+  useLayoutEffect(() => {
     (inputRef.current ?? revealRef.current)?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     window.addEventListener('keydown', ignoreHeldEnter);

@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm';
 import { index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
-import { CARD_KINDS, CARD_STATES, REVIEW_RATINGS } from '@flashcards/core';
+import { CARD_KINDS, CARD_STATES, HABIT_KINDS, REVIEW_RATINGS } from '@flashcards/core';
 import type { CardSchedule } from '@flashcards/core';
 
 export const users = sqliteTable('users', {
@@ -82,7 +82,7 @@ export const habitDays = sqliteTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     /** Data local, YYYY-MM-DD. */
     date: text('date').notNull(),
-    kind: text('kind', { enum: ['video', 'podcast'] }).notNull(),
+    kind: text('kind', { enum: HABIT_KINDS }).notNull(),
     /** Título ou link. */
     source: text('source').notNull(),
   },

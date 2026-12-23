@@ -5,6 +5,7 @@ import { ReviewAnswerSchema } from '@flashcards/core';
 import type { ApiErrorBody } from '@flashcards/core';
 
 import type { ReviewRepository } from '../db/repositories/reviews';
+import type { SettingsRepository } from '../db/repositories/settings';
 import type { AppEnv } from '../env';
 import { createReviewService } from '../services/review-service';
 
@@ -12,6 +13,7 @@ import { parseId, readBody } from './validation';
 
 export type ReviewRouteDependencies = {
   createReviews: (database: D1Database) => ReviewRepository;
+  createSettings: (database: D1Database) => SettingsRepository;
   getNow: () => Date;
 };
 
@@ -19,9 +21,17 @@ const CARD_NOT_FOUND: ApiErrorBody = { message: 'Cartão não encontrado.' };
 const CARD_OUTDATED: ApiErrorBody = { message: 'Este cartão já tinha sido respondido.' };
 const NOTHING_TO_UNDO: ApiErrorBody = { message: 'Esta resposta não pode mais ser desfeita.' };
 
-export function createReviewRoutes({ createReviews, getNow }: ReviewRouteDependencies) {
+export function createReviewRoutes({
+  createReviews,
+  createSettings,
+  getNow,
+}: ReviewRouteDependencies) {
   const createService = (c: Context<AppEnv>) =>
-    createReviewService(createReviews(c.env.DB), getNow());
+    createReviewService({
+      repository: createReviews(c.env.DB),
+      settings: createSettings(c.env.DB),
+      now: getNow(),
+    });
 
   return new Hono<AppEnv>()
     .get('/', async (c) => c.json(await createService(c).getSession(c.get('userId'))))

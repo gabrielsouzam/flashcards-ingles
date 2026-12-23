@@ -4,6 +4,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { Page } from '@/components/layout/Page';
 import { ImportScreen } from '@/features/import';
 import { ReviewScreen } from '@/features/review';
+import { SettingsScreen } from '@/features/settings';
 import { TodayScreen } from '@/features/today';
 import { WordsScreen } from '@/features/words';
 import { PATHS } from '@/lib/paths';
@@ -19,6 +20,7 @@ export function App() {
             <Route path={PATHS.today} component={TodayScreen} />
             <Route path={PATHS.words} component={WordsScreen} />
             <Route path={PATHS.import} component={ImportScreen} />
+            <Route path={PATHS.settings} component={SettingsScreen} />
             <Route>
               <Page title="Página não encontrada">
                 <Link

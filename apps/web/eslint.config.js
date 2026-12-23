@@ -5,7 +5,7 @@ import base from '@flashcards/config/eslint/base';
 import react from '@flashcards/config/eslint/react';
 
 // Ao criar uma feature, inclua o nome aqui (eslint.config.test.ts avisa se faltar).
-export const FEATURES = ['today', 'review', 'import', 'words'];
+export const FEATURES = ['today', 'review', 'import', 'words', 'settings'];
 
 const featureZones = FEATURES.map((feature) => ({
   target: `./src/client/features/${feature}`,

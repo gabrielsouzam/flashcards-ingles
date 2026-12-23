@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { z } from 'zod';
 
 import { request } from './client';
@@ -13,9 +13,14 @@ export function getErrorMessage(error: unknown): string {
 export function useRequest<T>(path: string, schema: z.ZodType<T>) {
   const [state, setState] = useState<RequestState<T>>({ data: null, error: null });
   const [attempt, setAttempt] = useState(0);
+  const cancelPending = useRef<() => void>(() => undefined);
 
   useEffect(() => {
     let isCurrent = true;
+    const cancel = () => {
+      isCurrent = false;
+    };
+    cancelPending.current = cancel;
     request(path, { schema }).then(
       (data) => {
         if (isCurrent) setState({ data, error: null });
@@ -24,9 +29,7 @@ export function useRequest<T>(path: string, schema: z.ZodType<T>) {
         if (isCurrent) setState({ data: null, error: getErrorMessage(error) });
       },
     );
-    return () => {
-      isCurrent = false;
-    };
+    return cancel;
   }, [path, schema, attempt]);
 
   function reload() {
@@ -39,5 +42,17 @@ export function useRequest<T>(path: string, schema: z.ZodType<T>) {
     setAttempt((current) => current + 1);
   }, []);
 
-  return { ...state, isLoading: state.data === null && state.error === null, reload, refresh };
+  /** Troca o dado pelo que uma gravação devolveu e ignora uma busca que ainda não terminou. */
+  function setData(data: T) {
+    cancelPending.current();
+    setState({ data, error: null });
+  }
+
+  return {
+    ...state,
+    isLoading: state.data === null && state.error === null,
+    reload,
+    refresh,
+    setData,
+  };
 }

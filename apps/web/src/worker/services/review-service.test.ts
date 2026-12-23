@@ -3,6 +3,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import type { ReviewRating, ReviewSession } from '@flashcards/core';
 
 import { createReviewRepository } from '../db/repositories/reviews';
+import { createSettingsRepository } from '../db/repositories/settings';
 import { cards, reviews, settings, words } from '../db/schema';
 import { createTestDatabase, OWNER, STRANGER } from '../test/database';
 
@@ -10,11 +11,13 @@ import { createReviewService } from './review-service';
 
 const { db, database, dispose } = await createTestDatabase();
 const repository = createReviewRepository(database);
+const settingsRepository = createSettingsRepository(database);
 
 const NOON = '2026-12-23T15:00:00.000Z';
 const NEXT_DAY = '2026-12-24T15:00:00.000Z';
 
-const at = (instant: string) => createReviewService(repository, new Date(instant));
+const at = (instant: string) =>
+  createReviewService({ repository, settings: settingsRepository, now: new Date(instant) });
 
 async function addWords(terms: string[], userId = OWNER): Promise<number[]> {
   const rows = await db
@@ -72,7 +75,7 @@ describe('getSession', () => {
 
   it('usa o limite de cartões novos do usuário', async () => {
     await addWords(['a', 'b', 'c']);
-    await db.insert(settings).values({ userId: OWNER, newCardsPerDay: 2 });
+    await settingsRepository.save(OWNER, { newCardsPerDay: 2 });
 
     expect(await at(NOON).getSession(OWNER)).toMatchObject({ newCount: 2, newCardsPerDay: 2 });
   });

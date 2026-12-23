@@ -1,4 +1,4 @@
-import { addDays } from './dates';
+import { addDays, toLocalDate } from './dates';
 
 /** Textos da interface com regra: quantidade, aula e datas. */
 
@@ -23,6 +23,16 @@ function formatShortDate(date: string): string {
 /** "amanhã" ou "em 27/12". */
 export function formatUpcomingDate(date: string, today: string): string {
   return date === addDays(today, 1) ? 'amanhã' : `em ${formatShortDate(date)}`;
+}
+
+/** Vencimento de um cartão na lista: "Novo", "hoje", "amanhã", "27/12" ou "27/12/2027". */
+export function formatDueDate(dueAt: string | null, today: string): string {
+  if (dueAt === null) return 'Novo';
+  const date = toLocalDate(new Date(dueAt));
+  if (date <= today) return 'hoje';
+  if (date === addDays(today, 1)) return 'amanhã';
+  const year = date.slice(0, 4);
+  return year === today.slice(0, 4) ? formatShortDate(date) : `${formatShortDate(date)}/${year}`;
 }
 
 /** "Quarta-feira, 23 de dezembro". */

@@ -18,7 +18,8 @@ Fonte: [escopo fechado](https://claude.ai/artifact/KMnmCTyjmTxkYgUGnx5nJv) e [pr
 - **Agendamento:** FSRS com retenção de 90%. Até 10 cartões novos por dia, valor ajustável. Os dois cartões da mesma palavra aparecem em dias diferentes. Ordem da fila: aprendizado já vencido, revisões do dia, novos (produzir antes de palavras ainda não vistas) e aprendizado que vence em até 20 minutos.
 - **Ouvir:** palavra e frase com a voz em inglês do aparelho (`speechSynthesis`).
 - **Hábito:** "Consumi inglês hoje", com vídeo ou podcast e título ou link opcional. Zera à meia-noite. Mostra os dias cumpridos na semana, de segunda a domingo.
-- **Palavras:** busca, edição, exclusão e backup em arquivo.
+- **Palavras:** busca em inglês ou português, edição e exclusão com confirmação.
+- **Ajustes e backup:** limite de cartões novos por dia (de 1 a 100) e backup em arquivo, com o progresso. A restauração só funciona sem nenhuma palavra na conta, para nunca apagar nada.
 
 Depois: frases próprias, notificações, estatísticas e ajuste do algoritmo ao histórico.
 

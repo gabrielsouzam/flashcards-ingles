@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, getTableColumns } from 'drizzle-orm';
 
-import { CardScheduleSchema, DEFAULT_NEW_CARDS_PER_DAY } from '@flashcards/core';
+import { CardScheduleSchema } from '@flashcards/core';
 import type {
   CardKind,
   CardSchedule,
@@ -10,7 +10,7 @@ import type {
 } from '@flashcards/core';
 
 import { createDb } from '../client';
-import { cards, reviews, settings, words } from '../schema';
+import { cards, reviews, words } from '../schema';
 
 export type CardReference = { wordId: number; kind: CardKind };
 
@@ -24,7 +24,6 @@ export type NewReview = CardReference & {
 export interface ReviewRepository {
   /** Agendamento de todos os cartões, na ordem em que as palavras foram criadas. */
   listQueueWords(userId: number): Promise<QueueWord[]>;
-  getNewCardsPerDay(userId: number): Promise<number>;
   /** Devolve `null` se a palavra não for do usuário. */
   findWord(userId: number, wordId: number): Promise<WordContent | null>;
   findLastReview(card: CardReference): Promise<{ id: number; rating: ReviewRating } | null>;
@@ -78,15 +77,6 @@ export function createReviewRepository(database: D1Database): ReviewRepository {
         wordsById.set(id, word);
       }
       return [...wordsById.values()];
-    },
-
-    async getNewCardsPerDay(userId) {
-      const row = await db
-        .select({ newCardsPerDay: settings.newCardsPerDay })
-        .from(settings)
-        .where(eq(settings.userId, userId))
-        .get();
-      return row?.newCardsPerDay ?? DEFAULT_NEW_CARDS_PER_DAY;
     },
 
     async findWord(userId, wordId) {

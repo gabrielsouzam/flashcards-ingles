@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 import { REVIEW_RATINGS } from '@flashcards/core';
 import type { ReviewCard, ReviewRating } from '@flashcards/core';
@@ -28,7 +28,7 @@ export function RatingButtons({ intervals, suggested, isSending, onRate }: Ratin
 
   const shownAt = useRef(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     shownAt.current = performance.now();
     suggestedRef.current?.focus();
   }, []);

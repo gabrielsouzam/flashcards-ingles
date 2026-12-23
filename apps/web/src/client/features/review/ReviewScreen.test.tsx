@@ -201,6 +201,25 @@ describe('ReviewScreen', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('já tinha sido respondido');
   });
 
+  it('desfazer funciona mesmo se a fila não recarregar', async () => {
+    const { user } = renderWith(
+      Response.json(makeSession(RECOGNIZE_CARD, PRODUCE_CARD)),
+      answered(1, PRODUCE_CARD),
+      rejected(409, 'Este cartão já tinha sido respondido.'),
+      rejected(500, 'Erro inesperado no servidor.'),
+      Response.json(makeSession(RECOGNIZE_CARD, PRODUCE_CARD)),
+    );
+    await user.click(await screen.findByRole('button', { name: 'Mostrar resposta' }));
+    await user.keyboard('3');
+    await user.click(await screen.findByRole('button', { name: 'Pular' }));
+    await user.keyboard('1');
+    await screen.findByRole('button', { name: 'Tentar de novo' });
+
+    await user.click(screen.getByRole('button', { name: 'Desfazer' }));
+
+    expect(await screen.findByRole('button', { name: 'Mostrar resposta' })).toBeInTheDocument();
+  });
+
   it('um cartão errado aparece uma vez no resumo, com o último prazo', async () => {
     const { user } = renderWith(
       Response.json(makeSession(RECOGNIZE_CARD)),

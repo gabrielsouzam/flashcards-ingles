@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatCount, formatLesson, formatLongDate, formatUpcomingDate } from './text';
+import {
+  formatCount,
+  formatDueDate,
+  formatLesson,
+  formatLongDate,
+  formatUpcomingDate,
+} from './text';
 
 describe('formatCount', () => {
   it('concorda com a quantidade', () => {
@@ -16,6 +22,20 @@ describe('formatLesson', () => {
     [{ lessonDate: null, lessonTopic: 'Travel' }, 'Aula sem data, Travel'],
   ])('%j', (lesson, label) => {
     expect(formatLesson(lesson)).toBe(label);
+  });
+});
+
+describe('formatDueDate', () => {
+  it.each([
+    [null, 'Novo'],
+    ['2026-10-10T12:00:00.000Z', 'hoje'],
+    // Ainda é dia 23 em Fortaleza.
+    ['2026-10-24T01:00:00.000Z', 'hoje'],
+    ['2026-10-24T12:00:00.000Z', 'amanhã'],
+    ['2026-12-27T12:00:00.000Z', '27/12'],
+    ['2027-01-05T12:00:00.000Z', '05/01/2027'],
+  ])('%s', (dueAt, label) => {
+    expect(formatDueDate(dueAt, '2026-10-23')).toBe(label);
   });
 });
 

@@ -27,7 +27,7 @@ Fonte: Atkinson Hyperlegible Next. Texto base de 17 px. Raio de 12 px em botões
 
 ## Componentes
 
-Em `components/ui`: `Button` (`primary`, `outline`, `highlight`), `ButtonLink` (navegação com aparência de botão) e `ErrorMessage` (com "Tentar de novo" opcional). Em `components`: `CopyPromptButton` e `MarkedSentence` (frase com o trecho em marca-texto ou uma lacuna). Em `components/layout`: `AppShell` (moldura) e `Page` (título e margens de uma tela).
+Em `components/ui`: `Button` (`primary`, `outline`, `danger`, `highlight`), `TextField` (campo de uma linha com rótulo e erro), `ButtonLink` (navegação com aparência de botão) e `ErrorMessage` (com "Tentar de novo" opcional). Em `components`: `CopyPromptButton` e `MarkedSentence` (frase com o trecho em marca-texto ou uma lacuna). Em `components/layout`: `AppShell` (moldura) e `Page` (título e margens de uma tela).
 
 Classes próprias, em `globals.css`: `panel`, `field`, `mark` (marca-texto), `mark-drawn` (o traço aparece riscado) e `chrome` (barras azuis). Ao criar um componente compartilhado, inclua-o aqui. Um componente nasce na feature e sobe para `components/ui` quando uma segunda feature precisar dele.
 
@@ -39,4 +39,5 @@ Classes próprias, em `globals.css`: `panel`, `field`, `mark` (marca-texto), `ma
 - Certo e errado nunca só pela cor.
 - Lista com `role="list"`, porque o Tailwind tira os marcadores.
 - A revisão funciona só com o teclado: Enter mostra a resposta, o foco vai para a nota sugerida e as teclas de 1 a 4 dão a nota.
+- Exclusão pede confirmação na própria tela, com o foco em Cancelar.
 - Respeite `prefers-reduced-motion`.

@@ -11,7 +11,7 @@ Cada etapa é uma sessão do Claude Code (`/etapa N`). Marque como feita ao term
 | 3. Banco e API de palavras    | 1, 2       | [x]    |
 | 4. Navegação e tela Importar  | 3          | [x]    |
 | 5. Revisão e tela Hoje        | 4          | [x]    |
-| 6. Palavras, ajustes e backup | 4          | [ ]    |
+| 6. Palavras, ajustes e backup | 4          | [x]    |
 | 7. Hábito diário              | 5          | [ ]    |
 | 8. Publicação                 | 5, 6, 7    | [ ]    |
 
@@ -71,21 +71,21 @@ Pronto quando:
 
 A tela Palavras já lista as palavras. Faltam busca, edição, exclusão com confirmação, limite de cartões novos e backup em JSON, com restauração.
 
-Com limite zero e só palavras novas, `nextReviewOn` é `null` e a tela Hoje diz que não há cartões: exija pelo menos 1 ou separe os dois casos.
-
 Pronto quando:
 
 - Um backup baixado pode ser restaurado num banco vazio, com o progresso.
 
 ## 7. Hábito diário
 
-Checkbox, tipo, título ou link e a semana, na tela Hoje.
+Checkbox, tipo, título ou link e a semana, na tela Hoje. A tabela `habit_days` já existe e já entra no backup.
 
 Pronto quando:
 
 - O checkbox zera à meia-noite de Fortaleza e o histórico da semana continua.
 
 ## 8. Publicação
+
+Meça o tempo de CPU do backup no Worker publicado: o plano gratuito limita a 10 ms por requisição, e 3.000 respostas já custam uns 13 ms de leitura e validação num Mac. Se passar, reduza o arquivo; o `previousSchedule` de cada resposta é a maior parte.
 
 Antes, decida o login (`docs/ARQUITETURA.md`, "Decisões pendentes"). Os comandos com `remote` e o deploy só rodam com aprovação do Gabriel.
 
