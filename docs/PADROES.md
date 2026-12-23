@@ -40,7 +40,10 @@ Termo novo entra aqui antes de entrar no código.
 | resposta digitada         | answer                               |
 | certo, quase, errado      | `correct`, `almost`, `wrong`         |
 | cartões novos por dia     | newCardsPerDay                       |
-| vencimento                | dueAt                                |
+| vencimento, prazo         | dueAt, interval                      |
+| agendamento               | schedule                             |
+| dia de introdução         | introducedOn                         |
+| aprendizado, reaprender   | `learning`, `relearning`             |
 | importação, prévia        | import, preview                      |
 | repetida                  | duplicate                            |
 | hábito diário             | habit (`video`, `podcast`)           |

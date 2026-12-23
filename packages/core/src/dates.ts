@@ -5,7 +5,9 @@
 
 export const DEFAULT_TIME_ZONE = 'America/Fortaleza';
 
-const DAY_IN_MS = 24 * 60 * 60 * 1000;
+export const MINUTE_IN_MS = 60 * 1000;
+export const HOUR_IN_MS = 60 * MINUTE_IN_MS;
+export const DAY_IN_MS = 24 * HOUR_IN_MS;
 
 export function isValidDate(date: string): boolean {
   const time = /^\d{4}-\d{2}-\d{2}$/.test(date) ? Date.parse(`${date}T00:00:00Z`) : NaN;
@@ -31,6 +33,11 @@ export function getWeekday(date: string): number {
 
 export function addDays(date: string, days: number): string {
   return new Date(toUtcMidnight(date) + days * DAY_IN_MS).toISOString().slice(0, 10);
+}
+
+/** Dias de calendário de uma data até outra. */
+export function daysBetween(from: string, to: string): number {
+  return (toUtcMidnight(to) - toUtcMidnight(from)) / DAY_IN_MS;
 }
 
 /** Segunda-feira da semana da data: a semana vai de segunda a domingo. */

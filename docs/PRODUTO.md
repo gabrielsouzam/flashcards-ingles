@@ -15,7 +15,7 @@ Fonte: [escopo fechado](https://claude.ai/artifact/KMnmCTyjmTxkYgUGnx5nJv) e [pr
 - **Dois cartões por palavra:** entender (frase em inglês com o trecho marcado) e produzir (frase com lacuna e a tradução como dica).
 - **Produzir pede resposta digitada**, com opção de pular. A comparação ignora maiúsculas, pontuação e espaços extras; um erro de uma letra em resposta com mais de três letras conta como "quase".
 - **Revisão:** Errei, Difícil, Bom e Fácil, cada um com o próximo prazo, e a opção de desfazer a última resposta.
-- **Agendamento:** FSRS com retenção de 90%. Até 10 cartões novos por dia, valor ajustável. Os dois cartões da mesma palavra aparecem em dias diferentes.
+- **Agendamento:** FSRS com retenção de 90%. Até 10 cartões novos por dia, valor ajustável. Os dois cartões da mesma palavra aparecem em dias diferentes. Ordem da fila: aprendizado já vencido, revisões do dia, novos (produzir antes de palavras ainda não vistas) e aprendizado que vence em até 20 minutos.
 - **Ouvir:** palavra e frase com a voz em inglês do aparelho (`speechSynthesis`).
 - **Hábito:** "Consumi inglês hoje", com vídeo ou podcast e título ou link opcional. Zera à meia-noite. Mostra os dias cumpridos na semana, de segunda a domingo.
 - **Palavras:** busca, edição, exclusão e backup em arquivo.

@@ -7,7 +7,7 @@ Cada etapa é uma sessão do Claude Code (`/etapa N`). Marque como feita ao term
 | etapa                         | depende de | estado |
 | ----------------------------- | ---------- | ------ |
 | 1. Leitura do TXT e resposta  | -          | [x]    |
-| 2. Agendamento e fila         | -          | [ ]    |
+| 2. Agendamento e fila         | -          | [x]    |
 | 3. Banco e API de palavras    | 1, 2       | [ ]    |
 | 4. Navegação e tela Importar  | 3          | [ ]    |
 | 5. Revisão e tela Hoje        | 4          | [ ]    |
@@ -36,6 +36,8 @@ Pronto quando:
 - `now` e `today` chegam por parâmetro.
 
 ## 3. Banco e API de palavras
+
+`CardSchedule` passa a nascer de um schema Zod: um `dueAt` inválido vindo do banco faria o cartão sumir da fila.
 
 Schema, migração, repositórios e rotas de importar, listar, editar e excluir palavras. Confirme a proposta de tabelas de `docs/ARQUITETURA.md` no plano.
 

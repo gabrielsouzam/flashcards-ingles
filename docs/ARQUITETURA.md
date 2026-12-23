@@ -19,19 +19,20 @@ Interface e API ficam no mesmo Worker de propósito: um deploy, um domínio e um
 ## Datas
 
 - Datas do domínio são texto `YYYY-MM-DD` no fuso de Fortaleza. Instantes são texto em UTC.
-- `docs/referencia/logica.js` usa a data local do navegador. No Worker isso daria UTC, e o dia viraria às 21h. Ao portar a fila, receba `now` e `today` por parâmetro.
+- `docs/referencia/logica.js` usa a data local do navegador. No Worker isso daria UTC, e o dia viraria às 21h. Por isso a fila e o agendamento, em `packages/core`, recebem `now` e `today` por parâmetro.
+- O `ts-fsrs` também conta os dias em UTC. `scheduler.ts` corrige isso com as datas locais do cartão; não chame a biblioteca direto. Aprendizado que atravessa a meia-noite conta como a mesma sessão.
 
 ## Dados
 
 Existe só a tabela `users`. Proposta para a etapa 3, a confirmar no plano dela:
 
-| tabela       | guarda                                                                                                            |
-| ------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `words`      | palavra, tradução, frase, tradução da frase, nota, data e tema da aula                                            |
-| `cards`      | um por palavra e tipo (`recognize`, `produce`): estado do FSRS, vencimento, dia de introdução e da última revisão |
-| `reviews`    | cada resposta, com o estado anterior do cartão, para desfazer e para estatísticas futuras                         |
-| `habit_days` | um por usuário e data: tipo (`video`, `podcast`) e título ou link                                                 |
-| `settings`   | cartões novos por dia                                                                                             |
+| tabela       | guarda                                                                                                                                                |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `words`      | palavra, tradução, frase, tradução da frase, nota, data e tema da aula                                                                                |
+| `cards`      | um por palavra e tipo (`recognize`, `produce`): estado do FSRS, vencimento, dia de introdução e da última revisão (`CardSchedule`, em `scheduler.ts`) |
+| `reviews`    | cada resposta, com o estado anterior do cartão, para desfazer e para estatísticas futuras                                                             |
+| `habit_days` | um por usuário e data: tipo (`video`, `podcast`) e título ou link                                                                                     |
+| `settings`   | cartões novos por dia                                                                                                                                 |
 
 A mesma palavra pode existir duas vezes, com sentidos diferentes: não crie índice único por palavra.
 

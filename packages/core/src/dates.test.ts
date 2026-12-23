@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addDays, getWeekday, isValidDate, startOfWeek, toLocalDate } from './dates';
+import { addDays, daysBetween, getWeekday, isValidDate, startOfWeek, toLocalDate } from './dates';
 
 describe('toLocalDate', () => {
   it('vira o dia à meia-noite de Fortaleza (03h UTC)', () => {
@@ -43,6 +43,11 @@ describe('addDays e startOfWeek', () => {
   it('atravessa mês e ano', () => {
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
     expect(addDays('2027-03-01', -1)).toBe('2027-02-28');
+  });
+
+  it('conta os dias entre duas datas', () => {
+    expect(daysBetween('2026-12-30', '2027-01-02')).toBe(3);
+    expect(daysBetween('2026-12-30', '2026-12-30')).toBe(0);
   });
 
   it.each([
