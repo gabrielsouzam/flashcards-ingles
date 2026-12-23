@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Flashcards de inglês</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#2A3FA8}a:hover{color:#141C3D}
+.app{container-type:inline-size}
+.app *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#A9B3D3 transparent}
+.app .slim{display:none!important}
+.app ::selection{background:#FFE14D;color:#141C3D}
+.app button,.app input,.app textarea{font:inherit;color:inherit}
+.app button{cursor:pointer;touch-action:manipulation}
+.app :focus-visible{outline:3px solid #2A3FA8;outline-offset:2px}
+.app .rail :focus-visible{outline-color:#FFE14D}
+.app .pri:hover{background:#141C3D!important}
+.app .sec:hover{background:#E1E6F5!important}
+.app .nav:hover{background:#30449F!important}
+.app .bot{display:none!important}
+.app .top{display:none!important}
+@container (max-width:760px){
+.app .shell{flex-direction:column!important}
+.app .rail{display:none!important}
+.app .top{display:flex!important}
+.app .bot{display:grid!important}
+.app .page{padding:20px 16px 28px!important}
+.app .two{grid-template-columns:minmax(0,1fr)!important}
+.app .big{font-size:28px!important}
+.app .h1{font-size:28px!important}
+.app .hero{padding:24px 20px!important;min-height:0!important}
+.app .row{grid-template-columns:minmax(0,1fr) auto!important}
+.app .wide{display:none!important}
+.app .slim{display:block!important}
+.app .full{width:100%!important}
+}
+@media (prefers-reduced-motion:no-preference){.app .in{animation:in .32s cubic-bezier(.16,1,.3,1)}@keyframes in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+</style>
+</helmet>
+<div class="app" style="height: 100vh; position: relative; overflow: hidden; background: #EDF0F8; color: #141C3D; font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif; font-size: 17px; line-height: 1.5">
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+<main style="height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; background: #23348F; overflow: auto">
+<form onSubmit="{{ login }}" style="width: 100%; max-width: 400px; background: #FFFFFF; border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800">Entre para continuar seus cartões</h1>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">E-mail<input type="email" autocomplete="off" placeholder="voce@exemplo.com" style="height: 48px; padding: 0 14px; border: 1.5px solid #7C87AE; border-radius: 10px; background: #FFFFFF; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Senha<input type="password" autocomplete="off" style="height: 48px; padding: 0 14px; border: 1.5px solid #7C87AE; border-radius: 10px; background: #FFFFFF; font-weight: 400"></label>
+<button type="submit" class="pri" style="min-height: 52px; border: 0; border-radius: 12px; background: #2A3FA8; color: #FFFFFF; font-weight: 700">Entrar</button>
+<p style="margin: 0; color: #525C80; font-size: 15px">Neste protótipo, deixe os campos vazios e toque em Entrar.</p>
+</form>
+</main>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+<div class="shell" style="height: 100%; display: flex; flex-direction: row">
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<div class="rail" style="width: 248px; flex: none; background: #23348F; color: #FFFFFF; padding: 28px 16px 20px; display: flex; flex-direction: column; gap: 28px">
+<div style="padding: 0 12px; font-size: 21px; font-weight: 800; line-height: 1.2">Flashcards<br>de <span style="background: #FFE14D; color: #141C3D; padding: 0 .16em; border-radius: .2em .45em .22em .4em">inglês</span></div>
+<nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+<button type="button" class="nav" onClick="{{ n.go }}" aria-current="{{ n.cur }}" style="min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; background: {{ n.bg }}; color: #FFFFFF; display: flex; align-items: center; gap: 12px; font-weight: 700; text-align: left">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg><span style="flex: 1">{{ n.label }}</span><span style="font-variant-numeric: tabular-nums">{{ n.count }}</span>
+</button>
+</sc-for>
+</nav>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+<button type="button" onClick="{{ copyPrompt }}" style="min-height: 52px; padding: 0 14px; border: 0; border-radius: 12px; background: #FFE14D; color: #141C3D; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"></path></svg>{{ copyLabelShort }}</button>
+<button type="button" class="nav" onClick="{{ logout }}" style="min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #FFFFFF">Sair</button>
+</div>
+</div>
+<header class="top" style="flex: none; background: #23348F; color: #FFFFFF; padding: 10px 12px 10px 16px; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 18px; font-weight: 800">Flashcards de <span style="background: #FFE14D; color: #141C3D; padding: 0 .16em; border-radius: .2em .45em .22em .4em">inglês</span></span>
+<button type="button" onClick="{{ copyPrompt }}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #FFE14D; color: #141C3D; font-weight: 700; font-size: 15px; white-space: nowrap">{{ copyLabelShort }}</button>
+</header>
+</sc-if>
+
+<main ref="{{ mainRef }}" style="flex: 1; min-width: 0; min-height: 0; overflow: auto">
+
+<sc-if value="{{ isHoje }}" hint-placeholder-val="{{ true }}">
+<div class="page" style="max-width: 1080px; margin: 0 auto; padding: 40px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px">
+<h1 class="h1" style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 800">{{ hojeTitle }}</h1>
+<span style="color: #525C80">Quarta-feira, 23 de dezembro</span>
+</div>
+<sc-if value="{{ hasDue }}" hint-placeholder-val="{{ true }}">
+<section class="hero" aria-label="Revisão de hoje" style="background: #FFE14D; border-radius: 20px; padding: 40px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+<p class="big" lang="en" style="margin: 0; max-width: 32ch; font-size: 46px; line-height: 1.25; font-weight: 500; white-space: pre-wrap; text-wrap: balance">{{ first.pre }}<span style="background: #FFFFFF; padding: 0 .16em; border-radius: .2em .45em .22em .4em; font-weight: 700">{{ first.shown }}</span>{{ first.post }}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px">
+<button type="button" class="pri full" onClick="{{ start }}" style="min-height: 56px; padding: 0 28px; border: 0; border-radius: 12px; background: #2A3FA8; color: #FFFFFF; font-weight: 700; font-size: 18px">Começar revisão</button>
+<span>{{ breakdown }}</span>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ noDue }}" hint-placeholder-val="{{ false }}">
+<section class="hero" style="background: #FFFFFF; border: 1.5px solid #CBD2E6; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<p style="margin: 0; font-size: 21px; line-height: 1.4; max-width: 44ch">Você já respondeu tudo o que estava marcado para hoje. {{ nextText }}</p>
+<button type="button" class="sec" onClick="{{ goImport }}" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #2A3FA8; border-radius: 12px; background: #FFFFFF; color: #2A3FA8; font-weight: 700">Importar palavras de uma aula</button>
+</section>
+</sc-if>
+<section aria-label="Hábito diário" class="two" style="background: #FFFFFF; border: 1.5px solid #CBD2E6; border-radius: 20px; padding: 24px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; align-items: center; gap: 14px; min-height: 44px; cursor: pointer; font-size: 21px; font-weight: 700"><input type="checkbox" checked="{{ habitDone }}" onChange="{{ toggleHabit }}" style="width: 30px; height: 30px; margin: 0; flex: none; accent-color: #2A3FA8; cursor: pointer">Consumi inglês hoje</label>
+<sc-if value="{{ habitOpen }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #525C80">Um vídeo ou um podcast já conta. O lembrete fica aqui até você marcar.</p></sc-if>
+<sc-if value="{{ habitDone }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div role="group" aria-label="O que você consumiu" style="display: flex; gap: 8px">
+<sc-for list="{{ kinds }}" as="k" hint-placeholder-count="2"><button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="min-height: 44px; padding: 0 18px; border: 1.5px solid #2A3FA8; border-radius: 10px; background: {{ k.bg }}; color: {{ k.fg }}; font-weight: 700">{{ k.label }}</button></sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700">Título ou link (opcional)<input type="text" value="{{ habitNote }}" onChange="{{ setHabitNote }}" style="height: 46px; width: 100%; padding: 0 12px; border: 1.5px solid #7C87AE; border-radius: 10px; background: #FFFFFF; font-size: 17px; font-weight: 400"></label>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 700">{{ weekText }}</span>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7"><div role="img" aria-label="{{ d.aria }}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; color: #525C80"><span>{{ d.name }}</span><span style="width: 100%; height: 40px; border-radius: 8px; border: 1.5px solid {{ d.line }}; background: {{ d.bg }}; color: {{ d.fg }}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-variant-numeric: tabular-nums">{{ d.num }}</span></div></sc-for>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100%; display: flex; flex-direction: column; background: #FFFFFF">
+<div style="display: flex; align-items: center; gap: 16px; padding: 14px 16px; max-width: 920px; width: 100%; margin: 0 auto">
+<button type="button" class="sec" onClick="{{ quit }}" aria-label="Sair da revisão" style="width: 44px; height: 44px; flex: none; border: 0; border-radius: 10px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+<div style="flex: 1; height: 10px; border-radius: 5px; background: #DDE2F1; overflow: hidden"><div style="height: 100%; width: {{ progress }}; background: #2A3FA8; border-radius: 5px"></div></div>
+<span style="font-variant-numeric: tabular-nums; color: #525C80">{{ posText }}</span>
+</div>
+<div class="page" style="flex: 1; max-width: 920px; width: 100%; margin: 0 auto; padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 700; color: #525C80">{{ ask }}</h1>
+<form onSubmit="{{ check }}" style="display: flex; flex-direction: column; gap: 24px; flex: 1">
+<p class="big" lang="en" style="margin: 0; font-size: 44px; line-height: 1.35; font-weight: 500; white-space: pre-wrap">{{ card.pre }}<sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}"><input ref="{{ inputRef }}" type="text" aria-label="Palavra que falta, em inglês" value="{{ typed }}" onChange="{{ setTyped }}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="width: {{ inputW }}; max-width: 100%; height: 1.3em; padding: 0 .16em; border: 0; border-bottom: 3px solid #141C3D; border-radius: .2em .3em 0 0; background: #9CF0CF; font-weight: 700; vertical-align: baseline"></sc-if><sc-if value="{{ marked }}" hint-placeholder-val="{{ true }}"><span class="in" style="background: {{ markBg }}; padding: 0 .16em; border-radius: .2em .45em .22em .4em; font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone">{{ card.mark }}</span></sc-if>{{ card.post }}</p>
+<sc-if value="{{ showHint }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px; font-size: 19px"><strong>{{ card.tr }}</strong><span style="color: #525C80">{{ card.pt }}</span></div></sc-if>
+<sc-if value="{{ canListen }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="sec" onClick="{{ sayWord }}" style="min-height: 46px; padding: 0 16px; border: 1.5px solid #7C87AE; border-radius: 10px; background: #FFFFFF; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"></path></svg>Ouvir palavra</button>
+<button type="button" class="sec" onClick="{{ sayAll }}" style="min-height: 46px; padding: 0 16px; border: 1.5px solid #7C87AE; border-radius: 10px; background: #FFFFFF; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"></path></svg>Ouvir frase</button>
+</div>
+</sc-if>
+<sc-if value="{{ revealed }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="border-top: 1.5px solid #CBD2E6; padding-top: 22px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ verdict }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-weight: 700; font-size: 19px; color: {{ verdictColor }}">{{ verdict }}</p></sc-if>
+<p style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 800; text-wrap: balance">{{ card.tr }}</p>
+<p style="margin: 0; font-size: 19px">{{ card.pt }}</p>
+<p style="margin: 0; color: #525C80; max-width: 65ch">{{ card.nota }}</p>
+</div>
+</sc-if>
+<div style="margin-top: auto; padding-top: 12px">
+<sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px"><button type="submit" class="pri" style="flex: 1; min-height: 56px; border: 0; border-radius: 12px; background: #2A3FA8; color: #FFFFFF; font-weight: 700; font-size: 18px">Conferir</button><button type="button" class="sec" onClick="{{ skip }}" style="min-height: 56px; padding: 0 24px; border: 1.5px solid #2A3FA8; border-radius: 12px; background: #FFFFFF; color: #2A3FA8; font-weight: 700">Pular</button></div></sc-if>
+<sc-if value="{{ canReveal }}" hint-placeholder-val="{{ true }}"><button type="submit" class="pri" ref="{{ revealRef }}" style="width: 100%; min-height: 56px; border: 0; border-radius: 12px; background: #2A3FA8; color: #FFFFFF; font-weight: 700; font-size: 18px">Mostrar resposta</button></sc-if>
+<sc-if value="{{ revealed }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 700">Como foi lembrar?</span>
+<div role="group" aria-label="Como foi lembrar?" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ grades }}" as="g" hint-placeholder-count="4"><button type="button" ref="{{ g.ref }}" onClick="{{ g.pick }}" style="min-height: 64px; padding: 6px 2px; border: 1.5px solid #2A3FA8; border-radius: 12px; background: {{ g.bg }}; color: {{ g.fg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.3"><strong>{{ g.label }}</strong><span style="font-size: 14px">{{ g.when }}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</form>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div class="page" style="max-width: 760px; margin: 0 auto; padding: 48px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 class="h1" style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 800">Revisão de hoje concluída</h1><p style="margin: 0; color: #525C80">Quando cada cartão volta:</p></div>
+<ul style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1.5px solid #CBD2E6; border-radius: 16px">
+<sc-for list="{{ doneList }}" as="d" hint-placeholder-count="6"><li style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 20px; border-top: {{ d.line }}"><span><strong lang="en">{{ d.word }}</strong> <span style="color: #525C80">{{ d.kind }}</span></span><span style="white-space: nowrap; font-variant-numeric: tabular-nums">{{ d.when }}</span></li></sc-for>
+</ul>
+<button type="button" class="pri" onClick="{{ goHoje }}" style="min-height: 56px; border: 0; border-radius: 12px; background: #2A3FA8; color: #FFFFFF; font-weight: 700; font-size: 18px">{{ doneCta }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPalavras }}" hint-placeholder-val="{{ false }}">
+<div class="page" style="max-width: 1080px; margin: 0 auto; padding: 40px 40px 56px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><h1 class="h1" style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 800">Palavras</h1><button type="button" class="sec" onClick="{{ backup }}" style="min-height: 44px; padding: 0 16px; border: 1.5px solid #2A3FA8; border-radius: 10px; background: #FFFFFF; color: #2A3FA8; font-weight: 700">Exportar backup</button></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Buscar em inglês ou português<input type="search" value="{{ query }}" onChange="{{ setQuery }}" style="height: 48px; width: 100%; padding: 0 14px; border: 1.5px solid #7C87AE; border-radius: 10px; background: #FFFFFF; font-weight: 400"></label>
+<div style="background: #FFFFFF; border: 1.5px solid #CBD2E6; border-radius: 16px; overflow: hidden">
+<div class="row wide" style="display: grid; grid-template-columns: minmax(0, 1.5fr) 110px 110px 84px; gap: 16px; padding: 12px 20px; font-size: 15px; font-weight: 700; color: #525C80; background: #F6F8FC"><span>Palavra</span><span>Entender</span><span>Produzir</span><span></span></div>
+<sc-for list="{{ words }}" as="w" hint-placeholder-count="6">
+<div style="border-top: 1.5px solid #DDE2F1">
+<div class="row" style="display: grid; grid-template-columns: minmax(0, 1.5fr) 110px 110px 84px; gap: 16px; align-items: center; padding: 14px 20px">
+<div style="min-width: 0"><strong lang="en" style="font-size: 19px">{{ w.word }}</strong><div>{{ w.tr }}</div><div style="color: #525C80; font-size: 15px">{{ w.lesson }}</div><div class="slim" style="font-size: 15px">Entender: {{ w.e }}. Produzir: {{ w.p }}.</div></div>
+<span class="wide" style="font-variant-numeric: tabular-nums">{{ w.e }}</span><span class="wide" style="font-variant-numeric: tabular-nums">{{ w.p }}</span>
+<button type="button" class="sec" onClick="{{ w.edit }}" aria-expanded="{{ w.open }}" aria-label="{{ w.aria }}" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #2A3FA8; font-weight: 700">{{ w.action }}</button>
+</div>
+<sc-if value="{{ w.open }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ saveEdit }}" style="padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ fields }}" as="f" hint-placeholder-count="5"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 700">{{ f.label }}<input type="text" value="{{ f.value }}" onChange="{{ f.set }}" style="height: 46px; width: 100%; padding: 0 12px; border: 1.5px solid #7C87AE; border-radius: 10px; background: #FFFFFF; font-size: 17px; font-weight: 400"></label></sc-for>
+<sc-if value="{{ editError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #B3261E; font-weight: 700">{{ editError }}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px"><button type="submit" class="pri" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: #2A3FA8; color: #FFFFFF; font-weight: 700">Salvar alterações</button><button type="button" class="sec" onClick="{{ remove }}" style="min-height: 48px; padding: 0 16px; border: 1.5px solid #B3261E; border-radius: 10px; background: #FFFFFF; color: #B3261E; font-weight: 700">Excluir palavra</button></div>
+</form>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ noWords }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 24px 20px">Nenhuma palavra encontrada. Confira a busca ou importe uma aula.</p></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isImportar }}" hint-placeholder-val="{{ false }}">
+<div class="page" style="max-width: 1080px; margin: 0 auto; padding: 40px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+<h1 class="h1" style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 800">Importar uma aula</h1>
+<div class="two" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start">
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 21px; line-height: 1.3">Peça o TXT para a sua IA</h2>
+<p style="margin: 0; color: #525C80">Copie o prompt, envie com o PDF da aula e a lista das suas dúvidas.</p>
+<button type="button" onClick="{{ copyPrompt }}" style="min-height: 52px; border: 0; border-radius: 12px; background: #FFE14D; color: #141C3D; font-weight: 700">{{ copyLabel }}</button>
+<textarea readonly ref="{{ promptRef }}" aria-label="Texto do prompt" value="{{ promptText }}" style="width: 100%; height: 250px; padding: 14px; border: 1.5px solid #CBD2E6; border-radius: 12px; background: #F6F8FC; font-size: 15px; line-height: 1.5; resize: vertical"></textarea>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 21px; line-height: 1.3">Traga o TXT para cá</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Escolher arquivo<input type="file" accept=".txt,text/plain" onChange="{{ pickFile }}" style="width: 100%; padding: 11px; border: 1.5px dashed #7C87AE; border-radius: 12px; background: #FFFFFF; font-size: 15px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Ou colar o texto<textarea value="{{ txt }}" onChange="{{ setTxt }}" spellcheck="false" placeholder="palavra: gathering" style="width: 100%; height: 170px; padding: 14px; border: 1.5px solid #7C87AE; border-radius: 12px; background: #FFFFFF; font-size: 15px; line-height: 1.5; font-weight: 400; resize: vertical"></textarea></label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="pri" onClick="{{ preview }}" style="flex: 1 1 150px; min-height: 52px; padding: 0 16px; border: 0; border-radius: 12px; background: #2A3FA8; color: #FFFFFF; font-weight: 700">Ver prévia</button><button type="button" class="sec" onClick="{{ sample }}" style="flex: 1 1 150px; min-height: 52px; padding: 0 16px; border: 1.5px solid #2A3FA8; border-radius: 12px; background: #FFFFFF; color: #2A3FA8; font-weight: 700">Usar TXT de exemplo</button></div>
+</section>
+</div>
+<sc-if value="{{ hasPreview }}" hint-placeholder-val="{{ false }}">
+<section ref="{{ previewRef }}" style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 21px">{{ previewTitle }}</h2>
+<div style="background: #FFFFFF; border: 1.5px solid #CBD2E6; border-radius: 16px">
+<sc-for list="{{ items }}" as="i" hint-placeholder-count="3">
+<div style="padding: 16px 20px; border-top: {{ i.line }}; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px"><strong lang="en" style="font-size: 19px">{{ i.word }}</strong><span style="font-weight: 700; color: {{ i.color }}">{{ i.status }}</span></div>
+<sc-if value="{{ i.ok }}" hint-placeholder-val="{{ true }}"><div><div>{{ i.tr }}</div><div lang="en" style="white-space: pre-wrap">{{ i.pre }}<span style="background: #FFE14D; padding: 0 .16em; border-radius: .2em .45em .22em .4em; font-weight: 700">{{ i.mark }}</span>{{ i.post }}</div></div></sc-if>
+<sc-if value="{{ i.err }}" hint-placeholder-val="{{ false }}"><p style="margin: 0">{{ i.err }}</p></sc-if>
+<sc-if value="{{ i.dup }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Palavra repetida" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ i.choices }}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #2A3FA8; border-radius: 10px; background: {{ c.bg }}; color: {{ c.fg }}; font-weight: 700; font-size: 15px">{{ c.label }}</button></sc-for></div></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ canImport }}" hint-placeholder-val="{{ true }}"><button type="button" class="pri full" onClick="{{ confirm }}" style="align-self: flex-start; min-height: 56px; padding: 0 28px; border: 0; border-radius: 12px; background: #2A3FA8; color: #FFFFFF; font-weight: 700; font-size: 18px">{{ importLabel }}</button></sc-if>
+</section>
+</sc-if>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav class="bot" aria-label="Principal, celular" style="flex: none; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border-top: 1.5px solid #CBD2E6; padding: 6px 8px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="3"><button type="button" onClick="{{ n.go }}" aria-current="{{ n.cur }}" style="min-height: 56px; border: 0; border-radius: 10px; background: {{ n.mbg }}; color: {{ n.mfg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 14px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg>{{ n.label }}</button></sc-for>
+</nav>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 88px; margin: 0 auto; width: fit-content; max-width: calc(100% - 32px); background: #141C3D; color: #FFFFFF; border-radius: 12px; padding: 12px 18px; display: flex; align-items: center; gap: 16px"><span>{{ toast }}</span><sc-if value="{{ undo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ undo }}" style="min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: #FFE14D; font-weight: 700">Desfazer</button></sc-if></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["hoje","entender","produzir","palavras","importar","entrar"],"default":"hoje","section":"Protótipo"},"$preview":{"width":1280,"height":800}}'>
+const PROMPT = `Vou enviar o material da minha aula de inglês e a lista das palavras que me geraram dúvida. Crie um bloco para cada palavra da lista e ignore as demais. Sou brasileiro.
+
+Responda somente com texto puro, neste formato:
+
+aula: AAAA-MM-DD
+tema: tema da aula
+
+palavra: palavra ou expressão em inglês
+traducao: tradução em português para o sentido usado na aula
+frase: frase em inglês com o trecho estudado entre *asteriscos*
+frase_pt: tradução natural da frase
+nota: dica curta, falso cognato ou diferença de uso (opcional)
+
+Regras:
+- Separe os blocos com uma linha em branco.
+- Use uma frase curta, de 6 a 12 palavras, com vocabulário simples.
+- A frase deve deixar claro o sentido da palavra.
+- Marque exatamente um trecho por frase.
+- Se a aula trouxer uma frase com a palavra, use essa frase.
+- Se o sentido usado na aula não estiver claro, pergunte antes.
+
+Minhas palavras com dúvida: [escreva aqui]`;
+const SAMPLE = `aula: 2026-12-23
+tema: Exemplo
+
+palavra: deadline
+traducao: prazo final
+frase: The *deadline* for this project is Friday.
+frase_pt: O prazo final deste projeto é sexta-feira.
+
+palavra: gathering
+traducao: reunião, encontro
+frase: There was a small *gathering* after work.
+frase_pt: Houve um pequeno encontro depois do trabalho.
+
+palavra: improve
+traducao: melhorar
+frase: I want to improve my English.
+frase_pt: Quero melhorar meu inglês.`;
+const W = [0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542];
+const clampD = (d) => Math.min(10, Math.max(1, d));
+const d0 = (g) => W[4] - Math.exp(W[5] * (g - 1)) + 1;
+const recall = (t, s) => Math.pow(1 + (Math.pow(0.9, -1 / W[20]) - 1) * t / s, -W[20]);
+function fsrs(c, g) {
+  if (!c.s) return { s: W[g - 1], d: clampD(d0(g)) };
+  const t = Math.max(0, -c.last), r = recall(t, c.s);
+  const d = clampD(W[7] * d0(4) + (1 - W[7]) * (c.d - W[6] * (g - 3) * (10 - c.d) / 9));
+  let s;
+  if (t === 0) { let k = Math.exp(W[17] * (g - 3 + W[18])) * Math.pow(c.s, -W[19]); if (g >= 3) k = Math.max(1, k); s = c.s * k; }
+  else if (g === 1) s = Math.min(c.s / Math.exp(W[17] * W[18]), W[11] * Math.pow(c.d, -W[12]) * (Math.pow(c.s + 1, W[13]) - 1) * Math.exp(W[14] * (1 - r)));
+  else s = c.s * (1 + Math.exp(W[8]) * (11 - c.d) * Math.pow(c.s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * (g === 2 ? W[15] : 1) * (g === 4 ? W[16] : 1));
+  return { s: Math.max(0.001, s), d };
+}
+function plan(c) {
+  const m = {}; [1, 2, 3, 4].forEach((g) => { const n = fsrs(c, g); m[g] = { ...n, days: Math.max(1, Math.round(n.s)) }; });
+  m[2].days = Math.min(m[2].days, m[3].days);
+  m[3].days = Math.max(m[3].days, m[2].days + 1);
+  m[4].days = Math.max(m[4].days, m[3].days + 1);
+  m[1].days = 0; return m;
+}
+const split = (f) => { const p = f.split('*'); return { pre: p[0], mark: p[1] || '', post: p.slice(2).join('*') }; };
+const dateOf = (n) => { const d = new Date(Date.UTC(2026, 11, 23 + n)); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
+const when = (n) => n <= 0 ? 'Hoje' : n === 1 ? 'Amanhã' : dateOf(n);
+const span = (n) => n < 30 ? n + (n === 1 ? ' dia' : ' dias') : n < 365 ? Math.round(n / 30) + (Math.round(n / 30) === 1 ? ' mês' : ' meses') : (n / 365).toFixed(1).replace('.', ',') + ' anos';
+const clean = (s) => s.toLowerCase().replace(/[’`]/g, "'").replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim();
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const fresh = (due) => ({ due, s: 0, d: 0, last: 0 });
+const seen = (g, last, due) => { const n = fsrs({ s: 0 }, g); return { ...n, last, due }; };
+const L = 'Aula de 18/12, Innovation';
+const WORDS = [
+  { id: 1, word: 'gathering', tr: 'confraternização, reunião de pessoas', frase: 'We have a family *gathering* every Christmas.', pt: 'Temos uma confraternização de família todo Natal.', nota: 'Vem do verbo gather (reunir, juntar).', lesson: L, e: seen(3, -2, 1), p: fresh(0) },
+  { id: 2, word: 'relatives', tr: 'parentes', frase: 'Many of my *relatives* live in another city.', pt: 'Muitos dos meus parentes moram em outra cidade.', nota: 'Não confundir com parents, que são os pais.', lesson: L, e: seen(3, -2, 0), p: fresh(1) },
+  { id: 3, word: 'assemble', tr: 'montar', frase: 'It took two hours to *assemble* the table.', pt: 'Levou duas horas para montar a mesa.', nota: 'Também significa reunir pessoas. O substantivo é assembly (montagem).', lesson: L, e: seen(3, -1, 1), p: fresh(0) },
+  { id: 4, word: 'spread', tr: 'espalhar-se', frase: 'The news *spread* quickly through the office.', pt: 'A notícia se espalhou rapidamente pelo escritório.', nota: 'O passado é igual ao presente: spread.', lesson: L, e: seen(3, -2, 0), p: fresh(1) },
+  { id: 5, word: 'be left behind', tr: 'ser deixado para trás', frase: "Companies that don't innovate will *be left behind*.", pt: 'Empresas que não inovam serão deixadas para trás.', nota: 'Na aula apareceu como They were left behind.', lesson: L, e: fresh(0), p: fresh(1) },
+  { id: 6, word: 'make someone do something', tr: 'fazer alguém fazer algo, obrigar', frase: 'My boss *made me* work last Saturday.', pt: 'Meu chefe me fez trabalhar no sábado passado.', nota: 'Depois de make, o verbo vem sem to. Com force, usa-se to: forced me to work.', lesson: L, e: seen(2, -1, 0), p: fresh(1) }
+];
+const ICON = { hoje: 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', palavras: 'M4 6h16M4 12h16M4 18h10', importar: 'M12 4v11M7 10l5 5 5-5M4 20h16' };
+function parse(txt, words) {
+  let lesson = '', theme = ''; const out = []; let cur = null;
+  const push = () => { if (cur) out.push(cur); cur = null; };
+  txt.replace(/\r/g, '').split('\n').forEach((raw, i) => {
+    const line = raw.trim(); if (!line) { push(); return; }
+    const m = line.match(/^([a-z_çãA-Z]+)\s*:\s*(.*)$/); const ln = i + 1;
+    if (!m) { cur = cur || { ln, f: {}, bad: '' }; cur.bad = cur.bad || 'Linha ' + ln + ': falta o formato "campo: valor".'; return; }
+    const k = m[1].toLowerCase().replace('ç', 'c').replace('ã', 'a'), v = m[2].trim();
+    if (k === 'aula') { lesson = v; return; } if (k === 'tema') { theme = v; return; }
+    if (k === 'palavra') push();
+    cur = cur || { ln, f: {}, bad: '' };
+    if (!['palavra', 'traducao', 'frase', 'frase_pt', 'nota'].includes(k)) cur.bad = cur.bad || 'Linha ' + ln + ': o campo "' + m[1] + '" não existe.';
+    cur.f[k] = v; if (k === 'frase') cur.fl = ln;
+  });
+  push();
+  const dm = lesson.match(/^\d{4}-(\d{2})-(\d{2})$/); const lt = 'Aula de ' + (dm ? dm[2] + '/' + dm[1] : 'data não informada') + (theme ? ', ' + theme : '');
+  return out.map((b, i) => {
+    let err = b.bad; const f = b.f;
+    if (!err) { const miss = ['palavra', 'traducao', 'frase', 'frase_pt'].filter((k) => !f[k]); if (miss.length) err = 'Bloco da linha ' + b.ln + ': falta ' + miss.join(', ') + '.'; }
+    if (!err && !/^[^*]*\*[^*]+\*[^*]*$/.test(f.frase)) err = 'Linha ' + b.fl + ': marque exatamente um trecho da frase entre *asteriscos*.';
+    const dup = !err && words.find((w) => clean(w.word) === clean(f.palavra));
+    return { key: i, err, dupId: dup ? dup.id : 0, choice: 'update', word: f.palavra || 'Bloco sem palavra', tr: f.traducao, frase: f.frase, pt: f.frase_pt, nota: f.nota || '', lesson: lt };
+  });
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'hoje', words: WORDS, queue: [], total: 0, revealed: false, typed: '', skipped: false, done: [], newToday: 0, habit: false, kind: 'Vídeo', note: '', query: '', editId: 0, draft: {}, editError: '', txt: '', items: null, toast: '', undo: null, copied: false };
+    this.mainEl = this.inputEl = this.revealEl = this.gradeEl = this.promptEl = this.previewEl = null;
+  }
+  componentDidMount() {
+    const s = this.props.start || 'hoje';
+    if (s === 'entrar') this.setState({ screen: 'login' });
+    if (s === 'palavras' || s === 'importar') this.setState({ screen: s });
+    if (s === 'importar') this.setState({ txt: SAMPLE });
+    if (s === 'produzir') this.setState({ screen: 'review', queue: this.due(), total: this.due().length });
+    if (s === 'entender') { const q = this.due(); const k = q.findIndex((c) => c.k === 'e'); this.setState({ screen: 'review', queue: [q[k], ...q.filter((c, i) => i !== k)], total: q.length, revealed: true }); }
+  }
+  componentWillUnmount() { clearTimeout(this.tt); clearTimeout(this.ct); try { speechSynthesis.cancel(); } catch (e) {} }
+  due() {
+    const all = []; this.state.words.forEach((w) => ['e', 'p'].forEach((k) => { if (w[k].due <= 0) all.push({ id: w.id, k, isNew: !w[k].s }); }));
+    let left = 10 - this.state.newToday;
+    return all.filter((c) => !c.isNew || left-- > 0);
+  }
+  go(screen) { this.setState({ screen, editId: 0, toast: '', undo: null }, () => { if (this.mainEl) this.mainEl.scrollTop = 0; }); }
+  say(toast, undo) { clearTimeout(this.tt); this.setState({ toast, undo: undo || null }); this.tt = setTimeout(() => this.setState({ toast: '', undo: null }), undo ? 7000 : 4000); }
+  copy() {
+    const ok = () => { clearTimeout(this.ct); this.setState({ copied: true }); this.ct = setTimeout(() => this.setState({ copied: false }), 2500); };
+    const old = () => {
+      const t = document.createElement('textarea'); t.value = PROMPT; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      let r = false; try { r = document.execCommand('copy'); } catch (e) {} t.remove();
+      if (r) return ok();
+      this.setState({ screen: 'importar' }, () => { if (this.promptEl) { this.promptEl.focus(); this.promptEl.select(); } this.say('O navegador bloqueou a cópia. O texto está selecionado: copie por ele.'); });
+    };
+    try { navigator.clipboard.writeText(PROMPT).then(ok, old); } catch (e) { old(); }
+  }
+  speak(text) {
+    try {
+      speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9;
+      const v = speechSynthesis.getVoices().find((x) => /^en[-_]US/i.test(x.lang)); if (v) u.voice = v;
+      u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') this.say('Este aparelho não liberou a voz em inglês.'); };
+      speechSynthesis.speak(u);
+    } catch (e) { this.say('Este aparelho não liberou a voz em inglês.'); }
+  }
+  focusNext() { const el = this.inputEl || this.revealEl; if (el) el.focus({ preventScroll: true }); if (this.mainEl) this.mainEl.scrollTop = 0; }
+  begin() { const q = this.due(); this.setState({ screen: 'review', queue: q, total: q.length, revealed: false, typed: '', skipped: false, done: [], toast: '' }, () => this.focusNext()); }
+  show(skipped) { this.setState({ revealed: true, skipped }, () => { if (this.gradeEl) this.gradeEl.focus(); }); }
+  grade(g) {
+    const [c, ...rest] = this.state.queue; const w = this.state.words.find((x) => x.id === c.id); const n = plan(w[c.k])[g];
+    const card = { s: n.s, d: n.d, last: 0, due: n.days };
+    const words = this.state.words.map((x) => x.id === c.id ? { ...x, [c.k]: card } : x);
+    const queue = g === 1 ? [...rest, { ...c, isNew: false }] : rest;
+    const done = g === 1 ? this.state.done : [...this.state.done, { word: w.word, k: c.k, due: n.days }];
+    this.setState({ words, queue, done, newToday: this.state.newToday + (c.isNew ? 1 : 0), revealed: false, typed: '', skipped: false, screen: queue.length ? 'review' : 'done' }, () => this.focusNext());
+  }
+  openEdit(w) { this.setState(this.state.editId === w.id ? { editId: 0 } : { editId: w.id, editError: '', draft: { word: w.word, tr: w.tr, frase: w.frase, pt: w.pt, nota: w.nota } }); }
+  save() {
+    const d = this.state.draft;
+    if (!d.word.trim() || !d.tr.trim() || !d.pt.trim()) return this.setState({ editError: 'Preencha a palavra, a tradução e a frase em português.' });
+    if (!/^[^*]*\*[^*]+\*[^*]*$/.test(d.frase)) return this.setState({ editError: 'Marque exatamente um trecho da frase entre *asteriscos*.' });
+    this.setState({ words: this.state.words.map((w) => w.id === this.state.editId ? { ...w, ...d } : w), editId: 0 }); this.say('Alterações salvas.');
+  }
+  del() { const old = this.state.words, w = old.find((x) => x.id === this.state.editId); this.setState({ words: old.filter((x) => x !== w), editId: 0 }); this.say('"' + w.word + '" foi excluída.', () => { this.setState({ words: old, toast: '', undo: null }); }); }
+  read(txt) { const items = parse(txt, this.state.words); this.setState({ txt, items }, () => { if (this.previewEl) this.previewEl.scrollIntoView({ block: 'start' }); }); if (!items.length) this.say('Cole o texto ou escolha um arquivo primeiro.'); }
+  importAll() {
+    let words = this.state.words.slice(), id = Math.max(0, ...words.map((w) => w.id)); const good = this.state.items.filter((i) => !i.err);
+    good.forEach((i) => {
+      const f = { word: i.word, tr: i.tr, frase: i.frase, pt: i.pt, nota: i.nota, lesson: i.lesson };
+      if (i.dupId && i.choice === 'update') words = words.map((w) => w.id === i.dupId ? { ...w, ...f } : w);
+      else words.push({ id: ++id, ...f, e: fresh(0), p: fresh(1) });
+    });
+    this.setState({ words, items: null, txt: '', query: '' }); this.go('palavras'); this.say(plural(good.length, 'palavra importada', 'palavras importadas') + '. Seu progresso foi mantido.');
+  }
+  renderVals() {
+    const s = this.state, due = this.due(), nNew = due.filter((c) => c.isNew).length, nRev = due.length - nNew;
+    const on = (b) => ({ on: b ? 'true' : 'false', bg: b ? '#2A3FA8' : '#FFFFFF', fg: b ? '#FFFFFF' : '#2A3FA8' });
+    const get = (c) => { const w = c && s.words.find((x) => x.id === c.id); return w ? { ...w, ...split(w.frase) } : { pre: '', mark: '', post: '', tr: '', pt: '', nota: '' }; };
+    const f0 = get(due[0]), cur = s.queue[0], card = get(cur), prod = !!cur && cur.k === 'p';
+    const right = prod && clean(s.typed) === clean(card.mark); const best = prod ? (right ? 3 : 1) : 3;
+    const p = cur && card.id ? plan(card[cur.k]) : null;
+    const nextDue = Math.min(...s.words.flatMap((w) => [w.e.due, w.p.due]).filter((d) => d > 0));
+    const wk = [1, 1, s.habit ? 1 : 0], count = wk.reduce((a, b) => a + b, 0);
+    const q = s.query.toLowerCase().trim(); const list = s.words.filter((w) => !q || (w.word + ' ' + w.tr).toLowerCase().includes(q));
+    const items = s.items || [], good = items.filter((i) => !i.err).length, bad = items.length - good;
+    const label = { hoje: 'Hoje', palavras: 'Palavras', importar: 'Importar' };
+    const isReview = s.screen === 'review';
+    return {
+      isLogin: s.screen === 'login', isApp: s.screen !== 'login', showNav: !isReview, isHoje: s.screen === 'hoje', isReview, isDone: s.screen === 'done', isPalavras: s.screen === 'palavras', isImportar: s.screen === 'importar',
+      login: (e) => { e.preventDefault(); this.go('hoje'); }, logout: () => this.go('login'),
+      nav: ['hoje', 'palavras', 'importar'].map((k) => { const a = s.screen === k; return { label: label[k], icon: ICON[k], count: k === 'hoje' && due.length ? due.length : '', cur: a ? 'page' : 'false', bg: a ? '#3B50B8' : 'transparent', mbg: a ? '#E1E6F5' : '#FFFFFF', mfg: a ? '#23348F' : '#525C80', go: () => this.go(k) }; }),
+      copyPrompt: () => this.copy(), copyLabel: s.copied ? 'Prompt copiado' : 'Copiar prompt da IA', copyLabelShort: s.copied ? 'Prompt copiado' : 'Copiar prompt', promptText: PROMPT,
+      mainRef: (el) => { this.mainEl = el; }, inputRef: (el) => { this.inputEl = el; }, revealRef: (el) => { this.revealEl = el; }, promptRef: (el) => { this.promptEl = el; }, previewRef: (el) => { this.previewEl = el; },
+      hojeTitle: due.length ? plural(due.length, 'cartão para hoje', 'cartões para hoje') : 'Tudo em dia', hasDue: due.length > 0, noDue: !due.length,
+      first: { pre: f0.pre, post: f0.post, shown: due[0] && due[0].k === 'p' ? '\u2003\u2003\u2003\u2003' : f0.mark },
+      breakdown: [nRev ? plural(nRev, 'revisão', 'revisões') : '', nNew ? plural(nNew, 'novo', 'novos') : ''].filter(Boolean).join(' e ') + '. Limite de 10 novos por dia.',
+      nextText: isFinite(nextDue) ? 'A próxima revisão é ' + (nextDue === 1 ? 'amanhã.' : 'em ' + dateOf(nextDue) + '.') : '', start: () => this.begin(), goImport: () => this.go('importar'), goHoje: () => this.go('hoje'),
+      habitDone: s.habit, habitOpen: !s.habit, toggleHabit: () => this.setState({ habit: !s.habit }), habitNote: s.note, setHabitNote: (e) => this.setState({ note: e.target.value }),
+      kinds: ['Vídeo', 'Podcast'].map((k) => ({ label: k, ...on(s.kind === k), pick: () => this.setState({ kind: k }) })),
+      weekText: plural(count, 'dia cumprido', 'dias cumpridos') + ' nesta semana',
+      week: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((name, i) => { const ok = !!wk[i]; return { name, num: 21 + i, aria: name + ', dia ' + (21 + i) + (ok ? ': cumprido' : i > 2 ? '' : ': ainda não'), bg: ok ? '#FFE14D' : '#FFFFFF', line: i === 2 ? '#2A3FA8' : ok ? '#FFE14D' : '#CBD2E6', fg: ok || i === 2 ? '#141C3D' : '#525C80' }; }),
+      quit: () => this.go('hoje'), card, progress: s.total ? Math.round((s.total - s.queue.length) / s.total * 100) + '%' : '0%', posText: Math.min(s.total, s.total - s.queue.length + 1) + ' de ' + s.total,
+      ask: prod ? 'Complete a frase em inglês.' : 'O que significa o trecho marcado?', typing: isReview && prod && !s.revealed, marked: !prod || s.revealed, markBg: prod ? '#9CF0CF' : '#FFE14D', showHint: prod && !s.revealed, canListen: !prod || s.revealed, canReveal: isReview && !prod && !s.revealed, revealed: s.revealed,
+      typed: s.typed, setTyped: (e) => this.setState({ typed: e.target.value }), inputW: Math.min(18, Math.max(7, s.typed.length + 1)) + 'ch',
+      check: (e) => { e.preventDefault(); if (s.revealed) return; if (prod && !s.typed.trim()) { if (this.inputEl) this.inputEl.focus(); return this.say('Digite a resposta ou toque em Pular.'); } this.show(false); }, skip: () => this.show(true),
+      verdict: !prod ? '' : right ? 'Certo.' : s.skipped ? 'Você pulou este. A resposta está na frase.' : 'Você escreveu "' + s.typed.trim() + '". Compare com a frase.', verdictColor: right ? '#0B6B4A' : '#B3261E',
+      sayWord: () => this.speak(card.mark), sayAll: () => this.speak(card.pre + card.mark + card.post),
+      grades: !p ? [] : [[1, 'Errei'], [2, 'Difícil'], [3, 'Bom'], [4, 'Fácil']].map(([g, l]) => ({ label: l, when: g === 1 ? 'ainda hoje' : span(p[g].days), ...on(g === best), ref: g === best ? (el) => { this.gradeEl = el; } : null, pick: () => this.grade(g) })),
+      doneList: s.done.map((d, i) => ({ word: d.word, kind: d.k === 'p' ? 'produzir' : 'entender', when: when(d.due), line: i ? '1.5px solid #DDE2F1' : '0' })), doneCta: s.habit ? 'Voltar para Hoje' : 'Voltar e marcar o vídeo ou podcast',
+      query: s.query, setQuery: (e) => this.setState({ query: e.target.value }), noWords: !list.length, backup: () => this.say('No protótipo, o backup ainda não baixa o arquivo.'),
+      words: list.map((w) => ({ word: w.word, tr: w.tr, lesson: w.lesson, e: w.e.s ? when(w.e.due) : 'Novo', p: w.p.s ? when(w.p.due) : 'Novo', open: s.editId === w.id, action: s.editId === w.id ? 'Fechar' : 'Editar', aria: (s.editId === w.id ? 'Fechar ' : 'Editar ') + w.word, edit: () => this.openEdit(w) })),
+      fields: [['word', 'Palavra'], ['tr', 'Tradução'], ['frase', 'Frase, com o trecho entre *asteriscos*'], ['pt', 'Frase em português'], ['nota', 'Nota (opcional)']].map(([k, l]) => ({ label: l, value: s.draft[k] || '', set: (e) => this.setState({ draft: { ...this.state.draft, [k]: e.target.value } }) })),
+      editError: s.editError, saveEdit: (e) => { e.preventDefault(); this.save(); }, remove: () => this.del(),
+      txt: s.txt, setTxt: (e) => this.setState({ txt: e.target.value, items: null }), sample: () => this.read(SAMPLE), preview: () => this.read(s.txt),
+      pickFile: (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => this.read(String(r.result)); r.onerror = () => this.say('Não consegui ler o arquivo. Tente colar o texto.'); r.readAsText(f); },
+      hasPreview: items.length > 0, previewTitle: 'Prévia: ' + (good ? plural(good, 'palavra pronta', 'palavras prontas') : 'nenhuma palavra pronta') + (bad ? ' e ' + plural(bad, 'com erro', 'com erro') : ''),
+      items: items.map((i, n) => { const x = i.err ? {} : split(i.frase); return { ...i, ...x, ok: !i.err, dup: !!i.dupId, line: n ? '1.5px solid #DDE2F1' : '0', status: i.err ? 'Não será importada' : i.dupId ? 'Você já tem esta palavra' : 'Nova', color: i.err ? '#B3261E' : i.dupId ? '#141C3D' : '#0B6B4A', choices: [['update', 'Atualizar a que já existe'], ['new', 'Criar outro sentido']].map(([v, l]) => ({ label: l, ...on(i.choice === v), pick: () => this.setState({ items: s.items.map((y) => y.key === i.key ? { ...y, choice: v } : y) }) })) }; }),
+      canImport: good > 0, importLabel: 'Importar ' + plural(good, 'palavra', 'palavras'), confirm: () => this.importAll(),
+      toast: s.toast, undo: s.undo
+    };
+  }
+}
+</script>
+</body>
+</html>

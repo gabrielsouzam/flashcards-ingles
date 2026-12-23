@@ -1,0 +1,9 @@
+{
+  "extends": "@flashcards/config/tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo",
+    "allowJs": true,
+    "types": ["node"]
+  },
+  "include": ["*.ts", "scripts"]
+}

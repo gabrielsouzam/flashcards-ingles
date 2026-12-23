@@ -1,0 +1,38 @@
+aula: 2026-12-18
+tema: Innovation
+
+palavra: gathering
+traducao: confraternização, reunião de pessoas
+frase: We have a family *gathering* every Christmas.
+frase_pt: Temos uma confraternização de família todo Natal.
+nota: Vem do verbo gather (reunir, juntar).
+
+palavra: relatives
+traducao: parentes
+frase: Many of my *relatives* live in another city.
+frase_pt: Muitos dos meus parentes moram em outra cidade.
+nota: Não confundir com parents, que são os pais.
+
+palavra: assemble
+traducao: montar
+frase: It took two hours to *assemble* the table.
+frase_pt: Levou duas horas para montar a mesa.
+nota: Também significa reunir pessoas. O substantivo é assembly (montagem).
+
+palavra: spread
+traducao: espalhar-se
+frase: The news *spread* quickly through the office.
+frase_pt: A notícia se espalhou rapidamente pelo escritório.
+nota: O passado é igual ao presente: spread.
+
+palavra: be left behind
+traducao: ser deixado para trás
+frase: Companies that don't innovate will *be left behind*.
+frase_pt: Empresas que não inovam serão deixadas para trás.
+nota: Na aula apareceu como They were left behind.
+
+palavra: make someone do something
+traducao: fazer alguém fazer algo, obrigar
+frase: My boss *made me* work last Saturday.
+frase_pt: Meu chefe me fez trabalhar no sábado passado.
+nota: Depois de make, o verbo vem sem to. Com force, usa-se to: forced me to work.

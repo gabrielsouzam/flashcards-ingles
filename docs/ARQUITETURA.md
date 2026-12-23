@@ -1,0 +1,54 @@
+# Arquitetura
+
+## Camadas
+
+```
+src/client  --HTTP-->  src/worker  -->  D1
+     \                    /
+      `-> packages/core <-'
+```
+
+- **`packages/core`**: regras e schemas Zod dos contratos da API. Não importa React, Hono, Node nem Drizzle. Data atual e aleatoriedade chegam por parâmetro.
+- **`src/worker`**: a rota valida a entrada com o schema, chama o repositório e o core, e responde. Só os repositórios (`db/repositories`) consultam o banco. Toda resposta de erro é `{ message }` em português, pronta para a tela.
+- **`src/client`**: `App` -> `features` -> `components` e `lib` -> `@flashcards/core`. Uma feature não importa de outra; de fora dela, só se usa o `index.ts`. Toda chamada à API passa por `request` (`lib/api/client.ts`), que valida a resposta.
+
+O lint verifica essas regras (`apps/web/eslint.config.js`), e `eslint.config.test.ts` testa o lint. Feature nova entra na lista `FEATURES`.
+
+Interface e API ficam no mesmo Worker de propósito: um deploy, um domínio e uma regra de login. O client nunca importa do worker, porque os tipos do navegador e do Worker entram em conflito; o que é comum vai para o core.
+
+## Datas
+
+- Datas do domínio são texto `YYYY-MM-DD` no fuso de Fortaleza. Instantes são texto em UTC.
+- `docs/referencia/logica.js` usa a data local do navegador. No Worker isso daria UTC, e o dia viraria às 21h. Ao portar a fila, receba `now` e `today` por parâmetro.
+
+## Dados
+
+Existe só a tabela `users`. Proposta para a etapa 3, a confirmar no plano dela:
+
+| tabela       | guarda                                                                                                            |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `words`      | palavra, tradução, frase, tradução da frase, nota, data e tema da aula                                            |
+| `cards`      | um por palavra e tipo (`recognize`, `produce`): estado do FSRS, vencimento, dia de introdução e da última revisão |
+| `reviews`    | cada resposta, com o estado anterior do cartão, para desfazer e para estatísticas futuras                         |
+| `habit_days` | um por usuário e data: tipo (`video`, `podcast`) e título ou link                                                 |
+| `settings`   | cartões novos por dia                                                                                             |
+
+A mesma palavra pode existir duas vezes, com sentidos diferentes: não crie índice único por palavra.
+
+## Login
+
+A base segue o que o Carga já faz: Cloudflare Access na frente do Worker, com código enviado por e-mail. O Access manda um JWT em `Cf-Access-Jwt-Assertion`; o Worker o valida e procura o e-mail em `users`.
+
+- Só `/api/saude` é aberta. Rotas novas entram depois do `authenticate` em `src/worker/app.ts`.
+- 401: sem token, token inválido ou Access não configurado. 403: e-mail sem usuário.
+- No `pnpm dev` não existe Access, e o usuário é o `DEV_EMAIL`. Todo build desliga esse atalho (`__DEV_LOGIN__`, no `vite.config.ts`).
+
+## Decisões pendentes
+
+| decisão | na base                                  | alternativa                                                                                  |
+| ------- | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Login   | Cloudflare Access com código por e-mail  | Login com Google. Dá para ligar o Google como provedor no próprio Access, sem mudar o código |
+| Banco   | D1, o mesmo tipo de banco do Carga       | Nenhuma em avaliação                                                                         |
+| GitHub  | Só a verificação automática em `.github` | Falta criar o repositório                                                                    |
+
+Com o Access, a tela de login é a da Cloudflare. A tela de entrar do protótipo, com e-mail e senha, não seria construída.

@@ -1,0 +1,26 @@
+{
+  "name": "flashcards",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "check": "pnpm format:check && turbo run typecheck lint test build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "prettier": "@flashcards/config/prettier",
+  "devDependencies": {
+    "@flashcards/config": "workspace:*",
+    "prettier": "3.9.10",
+    "turbo": "2.11.17",
+    "typescript": "6.0.3"
+  }
+}

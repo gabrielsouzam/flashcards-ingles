@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+/* Tokens do protótipo aprovado. Significado de cada um em docs/DESIGN-SYSTEM.md. */
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+
+  --color-bg: #edf0f8;
+  --color-surface: #ffffff;
+  --color-surface-hover: #e1e6f5;
+  --color-border: #cbd2e6;
+  --color-border-subtle: #dde2f1;
+  --color-border-strong: #7c87ae;
+  --color-fg: #141c3d;
+  --color-fg-muted: #525c80;
+  --color-primary: #2a3fa8;
+  --color-on-primary: #ffffff;
+  --color-chrome: #23348f;
+  --color-chrome-hover: #30449f;
+  --color-chrome-active: #3b50b8;
+  --color-highlight-recognize: #ffe14d;
+  --color-highlight-produce: #9cf0cf;
+  --color-success: #0b6b4a;
+  --color-danger: #b3261e;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-fg min-h-dvh font-sans text-[17px] antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}

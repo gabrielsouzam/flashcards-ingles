@@ -1,0 +1,29 @@
+# dependências
+node_modules/
+
+# saídas de build e cache
+dist/
+.turbo/
+*.tsbuildinfo
+
+# testes
+coverage/
+
+# Cloudflare
+.wrangler/
+worker-configuration.d.ts
+
+# ambiente e dados pessoais
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+*.local.sql
+
+# preferências do Claude Code só desta máquina
+.claude/settings.local.json
+CLAUDE.local.md
+
+# sistema
+.DS_Store
+*.log

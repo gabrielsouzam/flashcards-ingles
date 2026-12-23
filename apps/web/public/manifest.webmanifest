@@ -1,0 +1,10 @@
+{
+  "name": "Flashcards de inglês",
+  "short_name": "Flashcards",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf0f8",
+  "theme_color": "#23348f",
+  "icons": []
+}
