@@ -24,7 +24,7 @@ Interface e API ficam no mesmo Worker de propósito: um deploy, um domínio e um
 
 ## Dados
 
-Existe só a tabela `users`. Proposta para a etapa 3, a confirmar no plano dela:
+Além de `users`, em `src/worker/db/schema.ts`:
 
 | tabela       | guarda                                                                                                                                                |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -34,7 +34,20 @@ Existe só a tabela `users`. Proposta para a etapa 3, a confirmar no plano dela:
 | `habit_days` | um por usuário e data: tipo (`video`, `podcast`) e título ou link                                                                                     |
 | `settings`   | cartões novos por dia                                                                                                                                 |
 
+`words`, `habit_days` e `settings` têm `user_id`. O dono de `cards` e `reviews` é o da palavra: consulte sempre junto com `words`. A linha de `cards` nasce na primeira resposta. Excluir a palavra exclui os dois.
+
+O plano gratuito do D1 aceita 100 parâmetros por comando e 50 consultas por requisição (um `batch` conta como uma); o que precisa ser atômico vai num `batch`.
+
 A mesma palavra pode existir duas vezes, com sentidos diferentes: não crie índice único por palavra.
+
+## Rotas de palavras
+
+| rota                          | faz                                                   |
+| ----------------------------- | ----------------------------------------------------- |
+| `GET /api/palavras`           | lista, com o vencimento de cada cartão                |
+| `POST /api/palavras/importar` | cria ou, com `existingWordId`, atualiza; tudo ou nada |
+| `PUT /api/palavras/:id`       | edita o conteúdo                                      |
+| `DELETE /api/palavras/:id`    | exclui                                                |
 
 ## Login
 

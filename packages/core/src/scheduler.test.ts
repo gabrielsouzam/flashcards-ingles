@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { toLocalDate } from './dates';
 import { formatInterval } from './interval';
 import { previewReview, scheduleReview } from './scheduler';
-import type { CardSchedule, ReviewContext, ReviewRating } from './scheduler';
+import type { ReviewContext } from './scheduler';
+import type { CardSchedule, ReviewRating } from './schemas/cards';
 
 const RATINGS: ReviewRating[] = ['again', 'hard', 'good', 'easy'];
 

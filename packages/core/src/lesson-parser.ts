@@ -1,5 +1,5 @@
 import { isValidDate } from './dates';
-import { splitSentence } from './sentence';
+import { findSentenceError } from './sentence';
 
 export type ParsedWord = {
   term: string;
@@ -66,15 +66,6 @@ function boldToTarget(sentence: string): string {
 /** Tira as crases e os escapes de Markdown que sobram quando a IA formata a resposta. */
 function stripMarkdown(line: string): string {
   return line.replace(/^`{3,}\s*|\s*`{3,}$/g, '').replace(/\\([*_])/g, '$1');
-}
-
-function findSentenceError(sentence: string): string | null {
-  const parts = splitSentence(sentence);
-  if (!parts) return 'a frase precisa de exatamente um trecho entre *asteriscos*';
-  if (!/\p{L}/u.test(parts.before + parts.after)) {
-    return 'a frase precisa de texto além do trecho entre *asteriscos*';
-  }
-  return null;
 }
 
 function findErrors(values: WordBlock['values']): string[] {

@@ -9,25 +9,7 @@ import {
 import type { Card, Grade } from 'ts-fsrs';
 
 import { DAY_IN_MS, daysBetween, HOUR_IN_MS } from './dates';
-
-export type ReviewRating = 'again' | 'hard' | 'good' | 'easy';
-
-export type CardState = 'learning' | 'review' | 'relearning';
-
-/** Agendamento de um cartão já visto. Cartão novo não tem agendamento (`null`). */
-export type CardSchedule = {
-  state: CardState;
-  /** Instante em UTC, no formato ISO. */
-  dueAt: string;
-  stability: number;
-  difficulty: number;
-  learningStep: number;
-  reps: number;
-  lapses: number;
-  /** Datas locais, YYYY-MM-DD. */
-  introducedOn: string;
-  lastReviewedOn: string;
-};
+import type { CardSchedule, CardState, ReviewRating } from './schemas/cards';
 
 export type ReviewContext = {
   /** Varia o intervalo de um cartão para outro, para não vencerem todos no mesmo dia. */

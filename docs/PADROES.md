@@ -45,6 +45,9 @@ Termo novo entra aqui antes de entrar no código.
 | dia de introdução         | introducedOn                         |
 | aprendizado, reaprender   | `learning`, `relearning`             |
 | importação, prévia        | import, preview                      |
+| resposta gravada          | review, reviewedAt                   |
+| título ou link            | source                               |
+| ajustes                   | settings                             |
 | repetida                  | duplicate                            |
 | hábito diário             | habit (`video`, `podcast`)           |
 | hoje (tela)               | today                                |
@@ -69,7 +72,7 @@ Termo novo entra aqui antes de entrar no código.
 - Vitest em tudo; Testing Library para componentes.
 - Regra do core começa pelo teste e cobre os casos de borda. A cobertura mínima do core é 90%.
 - Teste o comportamento visível e busque por papel e nome (`getByRole('button', { name: 'Conferir' })`).
-- Rota testada com `app.request`, com repositório falso.
+- Rota testada com `app.request`, com repositório falso. Repositório testado num D1 local em memória (`getPlatformProxy`).
 - Teste descreve a regra em português: `it('não conta cartão novo acima do limite')`.
 - Não teste detalhe de implementação nem o que o TypeScript já garante.
 

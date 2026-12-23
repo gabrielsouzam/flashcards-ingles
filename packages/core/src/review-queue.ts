@@ -1,7 +1,6 @@
 import { DAY_IN_MS, MINUTE_IN_MS, toLocalDate } from './dates';
-import type { CardSchedule } from './scheduler';
-
-export type CardKind = 'recognize' | 'produce';
+import { CARD_KINDS } from './schemas/cards';
+import type { CardKind, CardSchedule } from './schemas/cards';
 
 export type QueueWord = { id: string } & Record<CardKind, CardSchedule | null>;
 
@@ -21,8 +20,6 @@ type SeenCard = { wordId: string; kind: CardKind; schedule: CardSchedule };
 
 /** Cartão em aprendizado que vence logo entra no fim da fila, para terminar na mesma sessão. */
 const LEARN_AHEAD_IN_MS = 20 * MINUTE_IN_MS;
-
-const CARD_KINDS: readonly CardKind[] = ['recognize', 'produce'];
 
 function isLearning({ schedule }: SeenCard): boolean {
   return schedule.state !== 'review';

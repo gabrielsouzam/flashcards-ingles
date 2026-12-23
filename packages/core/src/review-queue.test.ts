@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { addDays, toLocalDate } from './dates';
 import { buildReviewQueue } from './review-queue';
-import type { CardKind, QueueWord } from './review-queue';
+import type { QueueWord } from './review-queue';
 import { scheduleReview } from './scheduler';
-import type { CardSchedule } from './scheduler';
+import type { CardKind, CardSchedule } from './schemas/cards';
 
 const NOW = '2026-12-23T12:00:00Z';
 

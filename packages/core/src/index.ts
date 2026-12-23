@@ -13,10 +13,21 @@ export { parseLesson } from './lesson-parser';
 export type { ParsedLesson, ParsedWord, StrayLine } from './lesson-parser';
 export { buildLessonPrompt } from './lesson-prompt';
 export { buildReviewQueue } from './review-queue';
-export type { CardKind, QueueInput, QueueItem, QueueWord, ReviewQueue } from './review-queue';
+export type { QueueInput, QueueItem, QueueWord, ReviewQueue } from './review-queue';
 export { previewReview, scheduleReview } from './scheduler';
-export type { CardSchedule, CardState, ReviewContext, ReviewRating } from './scheduler';
+export type { ReviewContext } from './scheduler';
 export { ApiErrorSchema, SessionSchema } from './schemas/api';
 export type { ApiErrorBody, Session } from './schemas/api';
+export { CARD_KINDS, CARD_STATES, CardScheduleSchema, REVIEW_RATINGS } from './schemas/cards';
+export type { CardKind, CardSchedule, CardState, ReviewRating } from './schemas/cards';
+export {
+  ImportRequestSchema,
+  ImportResultSchema,
+  MAX_WORDS_PER_IMPORT,
+  WordContentSchema,
+  WordListSchema,
+  WordSchema,
+} from './schemas/words';
+export type { ImportedWord, ImportRequest, ImportResult, Word, WordContent } from './schemas/words';
 export { splitSentence } from './sentence';
 export type { SentenceParts } from './sentence';
