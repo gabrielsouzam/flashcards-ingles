@@ -10,7 +10,7 @@ Fonte: [escopo fechado](https://claude.ai/artifact/KMnmCTyjmTxkYgUGnx5nJv) e [pr
 
 ## Primeira versão
 
-- **Importar:** prévia com palavras novas, repetidas e linhas com erro. Para uma repetida, ele escolhe atualizar o cartão ou criar outro sentido. Reimportar não apaga o progresso.
+- **Importar:** prévia com palavras novas, repetidas e linhas com erro. Para uma repetida, ele escolhe atualizar o cartão ou criar outro sentido. Reimportar não apaga o progresso. Se a palavra já tem mais de um sentido, a sugestão é atualizar só o de mesma tradução; sem ele, criar outro.
 - **Prompt:** sempre à mão, com botão de copiar em todas as telas, menos durante a revisão.
 - **Dois cartões por palavra:** entender (frase em inglês com o trecho marcado) e produzir (frase com lacuna e a tradução como dica).
 - **Produzir pede resposta digitada**, com opção de pular. A comparação ignora maiúsculas, pontuação e espaços extras; um erro de uma letra em resposta com mais de três letras conta como "quase".

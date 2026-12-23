@@ -12,6 +12,7 @@ const buttonVariants = cva(
         primary: 'bg-primary text-on-primary not-disabled:hover:bg-fg',
         outline:
           'border-primary bg-surface text-primary not-disabled:hover:bg-surface-hover border-[1.5px]',
+        highlight: 'bg-highlight-recognize text-fg',
       },
     },
     defaultVariants: { variant: 'primary' },

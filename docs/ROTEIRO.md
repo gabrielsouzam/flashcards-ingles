@@ -9,7 +9,7 @@ Cada etapa é uma sessão do Claude Code (`/etapa N`). Marque como feita ao term
 | 1. Leitura do TXT e resposta  | -          | [x]    |
 | 2. Agendamento e fila         | -          | [x]    |
 | 3. Banco e API de palavras    | 1, 2       | [x]    |
-| 4. Navegação e tela Importar  | 3          | [ ]    |
+| 4. Navegação e tela Importar  | 3          | [x]    |
 | 5. Revisão e tela Hoje        | 4          | [ ]    |
 | 6. Palavras, ajustes e backup | 4          | [ ]    |
 | 7. Hábito diário              | 5          | [ ]    |
@@ -69,7 +69,7 @@ Pronto quando:
 
 ## 6. Palavras, ajustes e backup
 
-Busca, edição, exclusão com confirmação, limite de cartões novos e backup em JSON, com restauração.
+A tela Palavras já lista as palavras. Faltam busca, edição, exclusão com confirmação, limite de cartões novos e backup em JSON, com restauração.
 
 Pronto quando:
 

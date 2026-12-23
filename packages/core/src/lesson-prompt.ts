@@ -1,6 +1,4 @@
-const PROMPT = `Vou enviar o material da minha aula de inglês e a lista das palavras
-que me geraram dúvida. Crie um bloco para cada palavra da lista e
-ignore as demais. Sou brasileiro.
+const PROMPT = `Vou enviar o material da minha aula de inglês e a lista das palavras que me geraram dúvida. Crie um bloco para cada palavra da lista e ignore as demais. Sou brasileiro.
 
 Responda somente com texto puro, neste formato:
 

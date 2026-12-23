@@ -21,7 +21,7 @@ pnpm check
 pnpm dev
 ```
 
-Abra o endereço que aparecer no terminal. A tela deve mostrar "Tudo pronto, Gabriel.".
+Abra o endereço que aparecer no terminal. A tela Hoje deve mostrar "Tudo pronto, Gabriel.".
 
 O `DEV_EMAIL` do `.dev.vars` precisa ser o mesmo e-mail do `db:user:local`. Ele só vale no `pnpm dev`.
 

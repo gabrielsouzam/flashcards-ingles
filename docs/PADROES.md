@@ -7,7 +7,7 @@ Adaptados dos padrões do projeto LR Multimarcas, só com o que cabe num app des
 | o quê               | padrão                               | exemplo             |
 | ------------------- | ------------------------------------ | ------------------- |
 | componente          | PascalCase, arquivo com o mesmo nome | `TodayScreen.tsx`   |
-| hook                | `use` + PascalCase                   | `useSession.ts`     |
+| hook                | `use` + PascalCase                   | `useRequest.ts`     |
 | outros arquivos     | kebab-case                           | `lesson-parser.ts`  |
 | função              | camelCase com verbo                  | `parseLesson`       |
 | booleano            | `is`, `has`, `can`, `should`         | `isRevealed`        |
@@ -49,6 +49,7 @@ Termo novo entra aqui antes de entrar no código.
 | título ou link            | source                               |
 | ajustes                   | settings                             |
 | repetida                  | duplicate                            |
+| palavra a atualizar       | targetId, existingWordId             |
 | hábito diário             | habit (`video`, `podcast`)           |
 | hoje (tela)               | today                                |
 

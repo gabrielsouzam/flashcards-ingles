@@ -8,6 +8,8 @@ export {
   startOfWeek,
   toLocalDate,
 } from './dates';
+export { buildImportPreview, changeImportTarget, toImportedWords } from './import-preview';
+export type { ImportPreviewItem } from './import-preview';
 export { formatInterval } from './interval';
 export { parseLesson } from './lesson-parser';
 export type { ParsedLesson, ParsedWord, StrayLine } from './lesson-parser';
@@ -31,3 +33,4 @@ export {
 export type { ImportedWord, ImportRequest, ImportResult, Word, WordContent } from './schemas/words';
 export { splitSentence } from './sentence';
 export type { SentenceParts } from './sentence';
+export { formatCount, formatLesson } from './text';

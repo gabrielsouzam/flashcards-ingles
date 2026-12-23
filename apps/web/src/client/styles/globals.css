@@ -2,6 +2,8 @@
 
 /* Tokens do protótipo aprovado. Significado de cada um em docs/DESIGN-SYSTEM.md. */
 @theme {
+  --breakpoint-desktop: 761px;
+
   --font-sans: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
 
   --color-bg: #edf0f8;
@@ -31,5 +33,29 @@
   :focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Traço de marca-texto, com pontas irregulares. */
+  .mark {
+    padding-inline: 0.16em;
+    border-radius: 0.2em 0.45em 0.22em 0.4em;
+  }
+
+  .chrome {
+    @apply bg-chrome text-on-primary;
+  }
+
+  .chrome :focus-visible {
+    outline-color: var(--color-highlight-recognize);
+  }
+
+  .panel {
+    @apply border-border bg-surface rounded-[20px] border-[1.5px];
+  }
+
+  .field {
+    @apply border-border-strong bg-surface w-full rounded-xl border-[1.5px] p-3.5 text-[15px] font-normal;
   }
 }

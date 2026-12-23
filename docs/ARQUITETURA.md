@@ -10,7 +10,7 @@ src/client  --HTTP-->  src/worker  -->  D1
 
 - **`packages/core`**: regras e schemas Zod dos contratos da API. Não importa React, Hono, Node nem Drizzle. Data atual e aleatoriedade chegam por parâmetro.
 - **`src/worker`**: a rota valida a entrada com o schema, chama o repositório e o core, e responde. Só os repositórios (`db/repositories`) consultam o banco. Toda resposta de erro é `{ message }` em português, pronta para a tela.
-- **`src/client`**: `App` -> `features` -> `components` e `lib` -> `@flashcards/core`. Uma feature não importa de outra; de fora dela, só se usa o `index.ts`. Toda chamada à API passa por `request` (`lib/api/client.ts`), que valida a resposta.
+- **`src/client`**: `App` -> `features` -> `components` e `lib` -> `@flashcards/core`. Uma feature não importa de outra; de fora dela, só se usa o `index.ts`. Toda chamada à API passa por `request` (`lib/api/client.ts`), que valida a resposta; `useRequest` busca o dado de uma tela. As rotas usam `wouter`, e os caminhos ficam em `lib/paths.ts`.
 
 O lint verifica essas regras (`apps/web/eslint.config.js`), e `eslint.config.test.ts` testa o lint. Feature nova entra na lista `FEATURES`.
 

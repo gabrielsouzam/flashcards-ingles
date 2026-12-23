@@ -5,3 +5,6 @@ import { afterEach } from 'vitest';
 afterEach(() => {
   cleanup();
 });
+
+// O jsdom não tem rolagem.
+window.scrollTo = () => undefined;

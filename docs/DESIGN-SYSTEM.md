@@ -20,13 +20,16 @@ Fonte: Atkinson Hyperlegible Next. Texto base de 17 px. Raio de 12 px em botões
 
 ## Layout
 
+- O corte é a variante `desktop:`, a partir de 761 px.
 - Até 760 px: cabeçalho com o botão de copiar o prompt e navegação embaixo.
 - Acima disso: barra lateral azul de 248 px, com navegação e o botão do prompt.
 - Durante a revisão, a navegação some.
 
 ## Componentes
 
-Em `components/ui`: `Button` (`primary`, `outline`). Ao criar um componente compartilhado, inclua-o aqui. Um componente nasce na feature e sobe para `components/ui` quando uma segunda feature precisar dele.
+Em `components/ui`: `Button` (`primary`, `outline`, `highlight`) e `ErrorMessage` (com "Tentar de novo" opcional). Em `components`: `CopyPromptButton`. Em `components/layout`: `AppShell` (moldura) e `Page` (título e margens de uma tela).
+
+Classes próprias, em `globals.css`: `panel`, `field`, `mark` (marca-texto) e `chrome` (barras azuis). Ao criar um componente compartilhado, inclua-o aqui. Um componente nasce na feature e sobe para `components/ui` quando uma segunda feature precisar dele.
 
 ## Acessibilidade
 
