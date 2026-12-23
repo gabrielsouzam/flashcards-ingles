@@ -1,10 +1,10 @@
-import { DAY_IN_MS, MINUTE_IN_MS, toLocalDate } from './dates';
+import { addDays, DAY_IN_MS, MINUTE_IN_MS, toLocalDate } from './dates';
 import { CARD_KINDS } from './schemas/cards';
 import type { CardKind, CardSchedule } from './schemas/cards';
 
-export type QueueWord = { id: string } & Record<CardKind, CardSchedule | null>;
+export type QueueWord = { id: number } & Record<CardKind, CardSchedule | null>;
 
-export type QueueItem = { wordId: string; kind: CardKind; isNew: boolean };
+export type QueueItem = { wordId: number; kind: CardKind; isNew: boolean };
 
 export type ReviewQueue = { items: QueueItem[]; newCount: number; reviewCount: number };
 
@@ -16,7 +16,7 @@ export type QueueInput = {
   today: string;
 };
 
-type SeenCard = { wordId: string; kind: CardKind; schedule: CardSchedule };
+type SeenCard = { wordId: number; kind: CardKind; schedule: CardSchedule };
 
 /** Cartão em aprendizado que vence logo entra no fim da fila, para terminar na mesma sessão. */
 const LEARN_AHEAD_IN_MS = 20 * MINUTE_IN_MS;
@@ -104,4 +104,24 @@ export function buildReviewQueue({ words, newCardsPerDay, now, today }: QueueInp
     newCount: selectedNew.length,
     reviewCount: dueCards.length,
   };
+}
+
+/**
+ * Dia em que a fila volta a ter cartões, depois de respondida a de hoje; `null` se não há nada a
+ * esperar.
+ */
+export function getNextReviewDate({
+  words,
+  newCardsPerDay,
+  today,
+}: Omit<QueueInput, 'now'>): string | null {
+  const tomorrow = addDays(today, 1);
+  const hasNewCards = words.some(({ recognize, produce }) => !recognize || !produce);
+  if (hasNewCards && newCardsPerDay > 0) return tomorrow;
+
+  const dueTimes = words.flatMap(getSeenCards).map(({ schedule }) => Date.parse(schedule.dueAt));
+  if (dueTimes.length === 0) return null;
+  const firstDueTime = dueTimes.reduce((first, time) => Math.min(first, time));
+  const firstDueDate = toLocalDate(new Date(firstDueTime));
+  return firstDueDate > tomorrow ? firstDueDate : tomorrow;
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { z } from 'zod';
 
 import { request } from './client';
@@ -34,5 +34,10 @@ export function useRequest<T>(path: string, schema: z.ZodType<T>) {
     setAttempt((current) => current + 1);
   }
 
-  return { ...state, isLoading: state.data === null && state.error === null, reload };
+  /** Busca de novo sem tirar da tela o que já está nela. */
+  const refresh = useCallback(() => {
+    setAttempt((current) => current + 1);
+  }, []);
+
+  return { ...state, isLoading: state.data === null && state.error === null, reload, refresh };
 }

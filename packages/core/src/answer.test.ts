@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { checkAnswer } from './answer';
+import { checkAnswer, suggestRating } from './answer';
 
 describe('checkAnswer', () => {
   it.each([
@@ -37,5 +37,17 @@ describe('checkAnswer', () => {
     expect(checkAnswer('on', 'in')).toBe('wrong');
     expect(checkAnswer('gat', 'get')).toBe('wrong');
     expect(checkAnswer('mode', 'made')).toBe('almost');
+  });
+});
+
+describe('suggestRating', () => {
+  it.each([
+    ['correct', 'good'],
+    ['seen', 'good'],
+    ['almost', 'hard'],
+    ['wrong', 'again'],
+    ['skipped', 'again'],
+  ] as const)('%s sugere %s', (result, rating) => {
+    expect(suggestRating(result)).toBe(rating);
   });
 });

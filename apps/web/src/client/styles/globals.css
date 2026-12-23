@@ -43,6 +43,13 @@
     border-radius: 0.2em 0.45em 0.22em 0.4em;
   }
 
+  /* O traço aparece como se fosse riscado na hora. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mark-drawn {
+      animation: draw-mark 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
   .chrome {
     @apply bg-chrome text-on-primary;
   }
@@ -57,5 +64,14 @@
 
   .field {
     @apply border-border-strong bg-surface w-full rounded-xl border-[1.5px] p-3.5 text-[15px] font-normal;
+  }
+}
+
+@keyframes draw-mark {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }

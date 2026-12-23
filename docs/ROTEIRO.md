@@ -10,7 +10,7 @@ Cada etapa é uma sessão do Claude Code (`/etapa N`). Marque como feita ao term
 | 2. Agendamento e fila         | -          | [x]    |
 | 3. Banco e API de palavras    | 1, 2       | [x]    |
 | 4. Navegação e tela Importar  | 3          | [x]    |
-| 5. Revisão e tela Hoje        | 4          | [ ]    |
+| 5. Revisão e tela Hoje        | 4          | [x]    |
 | 6. Palavras, ajustes e backup | 4          | [ ]    |
 | 7. Hábito diário              | 5          | [ ]    |
 | 8. Publicação                 | 5, 6, 7    | [ ]    |
@@ -70,6 +70,8 @@ Pronto quando:
 ## 6. Palavras, ajustes e backup
 
 A tela Palavras já lista as palavras. Faltam busca, edição, exclusão com confirmação, limite de cartões novos e backup em JSON, com restauração.
+
+Com limite zero e só palavras novas, `nextReviewOn` é `null` e a tela Hoje diz que não há cartões: exija pelo menos 1 ou separe os dois casos.
 
 Pronto quando:
 

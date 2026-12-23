@@ -39,6 +39,10 @@ Termo novo entra aqui antes de entrar no código.
 | Errei/Difícil/Bom/Fácil   | rating: `again`/`hard`/`good`/`easy` |
 | resposta digitada         | answer                               |
 | certo, quase, errado      | `correct`, `almost`, `wrong`         |
+| pular                     | `skipped`                            |
+| desfazer                  | undo                                 |
+| sessão de revisão         | reviewSession                        |
+| próxima revisão           | nextReviewOn                         |
 | cartões novos por dia     | newCardsPerDay                       |
 | vencimento, prazo         | dueAt, interval                      |
 | agendamento               | schedule                             |
@@ -73,7 +77,7 @@ Termo novo entra aqui antes de entrar no código.
 - Vitest em tudo; Testing Library para componentes.
 - Regra do core começa pelo teste e cobre os casos de borda. A cobertura mínima do core é 90%.
 - Teste o comportamento visível e busque por papel e nome (`getByRole('button', { name: 'Conferir' })`).
-- Rota testada com `app.request`, com repositório falso. Repositório testado num D1 local em memória (`getPlatformProxy`).
+- Rota testada com `app.request`, com repositório falso. Repositório e serviço testados num D1 local em memória (`createTestDatabase`).
 - Teste descreve a regra em português: `it('não conta cartão novo acima do limite')`.
 - Não teste detalhe de implementação nem o que o TypeScript já garante.
 

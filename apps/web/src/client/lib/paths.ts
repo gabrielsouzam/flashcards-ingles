@@ -1,4 +1,9 @@
-export const PATHS = { today: '/', words: '/palavras', import: '/importar' } as const;
+export const PATHS = {
+  today: '/',
+  words: '/palavras',
+  import: '/importar',
+  review: '/revisao',
+} as const;
 
 export const COPY_BLOCKED_PARAM = 'copia-bloqueada';
 

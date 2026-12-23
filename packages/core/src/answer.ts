@@ -1,3 +1,5 @@
+import type { ReviewRating } from './schemas/cards';
+
 export type AnswerResult = 'correct' | 'almost' | 'wrong';
 
 const MAX_LENGTH_WITHOUT_TOLERANCE = 3;
@@ -31,4 +33,10 @@ export function checkAnswer(answer: string, target: string): AnswerResult {
   // Em palavra curta, uma letra diferente costuma ser outra palavra: "in" e "on".
   if (expected.length <= MAX_LENGTH_WITHOUT_TOLERANCE) return 'wrong';
   return isOneEditApart(given, expected) ? 'almost' : 'wrong';
+}
+
+/** Nota que a tela sugere. `seen` é o cartão de entender, sem resposta digitada. */
+export function suggestRating(result: AnswerResult | 'skipped' | 'seen'): ReviewRating {
+  if (result === 'correct' || result === 'seen') return 'good';
+  return result === 'almost' ? 'hard' : 'again';
 }

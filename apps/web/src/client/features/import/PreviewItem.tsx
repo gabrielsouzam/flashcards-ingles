@@ -1,10 +1,10 @@
 import { formatLesson } from '@flashcards/core';
 import type { ImportPreviewItem } from '@flashcards/core';
 
+import { MarkedSentence } from '@/components/MarkedSentence';
 import { cn } from '@/lib/cn';
 
 import { DuplicateChoice } from './DuplicateChoice';
-import { MarkedSentence } from './MarkedSentence';
 
 const STATUS = {
   new: { label: 'Nova', className: 'text-success' },

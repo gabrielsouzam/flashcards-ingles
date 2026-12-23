@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { addDays, toLocalDate } from './dates';
-import { buildReviewQueue } from './review-queue';
+import { buildReviewQueue, getNextReviewDate } from './review-queue';
 import type { QueueWord } from './review-queue';
 import { scheduleReview } from './scheduler';
 import type { CardKind, CardSchedule } from './schemas/cards';
@@ -23,8 +23,16 @@ function makeSchedule(overrides: Partial<CardSchedule> = {}): CardSchedule {
   };
 }
 
-function makeWord(id: string, cards: Partial<Record<CardKind, CardSchedule>> = {}): QueueWord {
-  return { id, recognize: null, produce: null, ...cards };
+const names: string[] = [];
+
+/** Os testes citam as palavras por nome; a fila usa o id. */
+function getId(name: string): number {
+  const index = names.indexOf(name);
+  return index === -1 ? names.push(name) : index + 1;
+}
+
+function makeWord(name: string, cards: Partial<Record<CardKind, CardSchedule>> = {}): QueueWord {
+  return { id: getId(name), recognize: null, produce: null, ...cards };
 }
 
 function makeNewWords(count: number): QueueWord[] {
@@ -37,14 +45,16 @@ function buildQueue(words: QueueWord[], { instant = NOW, newCardsPerDay = 10 } =
 }
 
 function getLabels(words: QueueWord[], options?: Parameters<typeof buildQueue>[1]): string[] {
-  return buildQueue(words, options).items.map(({ wordId, kind }) => `${wordId}:${kind}`);
+  return buildQueue(words, options).items.map(
+    ({ wordId, kind }) => `${names[wordId - 1] ?? ''}:${kind}`,
+  );
 }
 
 describe('cartões novos', () => {
   it('respeita o limite por dia, na ordem das palavras', () => {
     const queue = buildQueue(makeNewWords(12));
     expect(queue.items).toHaveLength(10);
-    expect(queue.items[0]).toEqual({ wordId: 'w1', kind: 'recognize', isNew: true });
+    expect(queue.items[0]).toEqual({ wordId: getId('w1'), kind: 'recognize', isNew: true });
     expect(queue).toMatchObject({ newCount: 10, reviewCount: 0 });
   });
 
@@ -114,11 +124,11 @@ describe('os dois cartões da mesma palavra', () => {
         const word = words.find(({ id }) => id === item?.wordId);
         if (!item || !word) break;
 
-        const key = `${today}:${word.id}`;
+        const key = `${today}:${String(word.id)}`;
         kindsByDay.set(key, (kindsByDay.get(key) ?? new Set()).add(item.kind));
         if (item.isNew) introducedByDay.set(today, (introducedByDay.get(today) ?? 0) + 1);
 
-        const cardId = `${word.id}:${item.kind}`;
+        const cardId = `${String(word.id)}:${item.kind}`;
         word[item.kind] = scheduleReview(
           { cardId, schedule: word[item.kind], now, today },
           step % 5 === 0 ? 'again' : 'good',
@@ -185,5 +195,28 @@ describe('vencimento', () => {
 
   it('sem palavras, a fila é vazia', () => {
     expect(buildQueue([])).toEqual({ items: [], newCount: 0, reviewCount: 0 });
+  });
+});
+
+describe('getNextReviewDate', () => {
+  const today = '2026-12-23';
+  const both = (dueAt: string) =>
+    makeWord('a', { recognize: makeSchedule({ dueAt }), produce: makeSchedule() });
+
+  it.each([
+    ['sem palavras, não há próxima', [], null],
+    ['cartão novo que sobrou fica para amanhã', [makeWord('a')], '2026-12-24'],
+    ['sem novos, vale o primeiro vencimento', [both('2026-12-27T01:00:00.000Z')], '2026-12-26'],
+    [
+      'vencido que esperou o irmão fica para amanhã',
+      [both('2026-12-20T12:00:00.000Z')],
+      '2026-12-24',
+    ],
+  ])('%s', (_case, words, date) => {
+    expect(getNextReviewDate({ words, newCardsPerDay: 10, today })).toBe(date);
+  });
+
+  it('com limite zero, cartões novos não contam', () => {
+    expect(getNextReviewDate({ words: [makeWord('a')], newCardsPerDay: 0, today })).toBeNull();
   });
 });

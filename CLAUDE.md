@@ -2,7 +2,7 @@
 
 App pessoal do Gabriel para praticar as palavras que geram dúvida nas aulas de inglês. Ele importa um TXT gerado fora do sistema por uma IA, revisa os cartões com repetição espaçada (FSRS) e marca todo dia se consumiu um vídeo ou podcast em inglês. Funciona no celular e no computador, com progresso sincronizado e custo zero.
 
-Estado atual: a base, as regras (leitura do TXT, agendamento e fila, em `packages/core`), o banco com a API de palavras, a navegação e a tela Importar. As funcionalidades entram pelas etapas de `docs/ROTEIRO.md`, uma por sessão (`/etapa N`).
+Estado atual: a base, as regras (leitura do TXT, agendamento e fila, em `packages/core`), o banco com a API de palavras, a navegação, a tela Importar, a revisão e a tela Hoje. As funcionalidades entram pelas etapas de `docs/ROTEIRO.md`, uma por sessão (`/etapa N`).
 
 ## Estrutura
 
@@ -14,6 +14,7 @@ apps/web/              um único Worker da Cloudflare: interface e API no mesmo 
     lib/               cliente da API e utilitários
   src/worker/          Hono, em /api/*
     routes/            uma rota por recurso, fina
+    services/          junta repositório e regras do core, quando a rota não basta
     auth/              login
     db/                schema, migrações e repositórios
 packages/core/         regras de negócio e contratos Zod, TypeScript puro

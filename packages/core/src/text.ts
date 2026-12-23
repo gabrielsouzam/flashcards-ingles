@@ -1,4 +1,6 @@
-/** Textos da interface que mais de uma tela usa. */
+import { addDays } from './dates';
+
+/** Textos da interface com regra: quantidade, aula e datas. */
 
 /** "1 palavra", "2 palavras". */
 export function formatCount(count: number, singular: string, plural: string): string {
@@ -9,7 +11,27 @@ type Lesson = { lessonDate: string | null; lessonTopic: string };
 
 /** "Aula de 18/12, Innovation". */
 export function formatLesson({ lessonDate, lessonTopic }: Lesson): string {
-  const [, month, day] = lessonDate?.split('-') ?? [];
-  const label = month && day ? `Aula de ${day}/${month}` : 'Aula sem data';
+  const label = lessonDate ? `Aula de ${formatShortDate(lessonDate)}` : 'Aula sem data';
   return lessonTopic ? `${label}, ${lessonTopic}` : label;
+}
+
+function formatShortDate(date: string): string {
+  const [, month = '', day = ''] = date.split('-');
+  return `${day}/${month}`;
+}
+
+/** "amanhã" ou "em 27/12". */
+export function formatUpcomingDate(date: string, today: string): string {
+  return date === addDays(today, 1) ? 'amanhã' : `em ${formatShortDate(date)}`;
+}
+
+/** "Quarta-feira, 23 de dezembro". */
+export function formatLongDate(date: string): string {
+  const text = new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(`${date}T00:00:00Z`));
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }

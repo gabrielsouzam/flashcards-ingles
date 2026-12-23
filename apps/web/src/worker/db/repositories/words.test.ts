@@ -1,21 +1,14 @@
-import { migrate } from 'drizzle-orm/d1/migrator';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { getPlatformProxy } from 'wrangler';
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 
 import type { ImportedWord } from '@flashcards/core';
 
-import { createDb } from '../client';
-import { cards, reviews, users, words } from '../schema';
+import { createTestDatabase, OWNER, STRANGER } from '../../test/database';
+import { cards, reviews, words } from '../schema';
 
 import { createWordRepository } from './words';
 
-// D1 local de verdade, em memória: transação e exclusão em cascata não dá para simular.
-const platform = await getPlatformProxy<Env>({ persist: false, envFiles: [] });
-const db = createDb(platform.env.DB);
-const repository = createWordRepository(platform.env.DB);
-
-const OWNER = 1;
-const STRANGER = 2;
+const { db, database, dispose } = await createTestDatabase();
+const repository = createWordRepository(database);
 
 function makeWord(term: string, overrides: Partial<ImportedWord> = {}): ImportedWord {
   return {
@@ -60,19 +53,11 @@ async function addProgress(wordId: number): Promise<void> {
   });
 }
 
-beforeAll(async () => {
-  await migrate(db, { migrationsFolder: './src/worker/db/migrations' });
-  await db.insert(users).values([
-    { id: OWNER, email: 'dono@local.test', name: 'Dono' },
-    { id: STRANGER, email: 'outro@local.test', name: 'Outro' },
-  ]);
-});
-
 beforeEach(async () => {
   await db.delete(words);
 });
 
-afterAll(() => platform.dispose());
+afterAll(dispose);
 
 describe('importAll', () => {
   it('cria as palavras na ordem do arquivo, sem cartões vistos', async () => {

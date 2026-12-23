@@ -1,8 +1,7 @@
 import type { ImportPreviewItem } from '@flashcards/core';
 
+import { MarkedSentence } from '@/components/MarkedSentence';
 import { Button } from '@/components/ui/Button';
-
-import { MarkedSentence } from './MarkedSentence';
 
 type DuplicateChoiceProps = {
   item: ImportPreviewItem;
