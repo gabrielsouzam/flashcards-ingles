@@ -2,6 +2,9 @@ import type { z } from 'zod';
 
 import { ApiErrorSchema } from '@flashcards/core';
 
+/** Disparado em `window` quando a API pede um novo login. */
+export const SESSION_EXPIRED_EVENT = 'session-expired';
+
 /** `status` 0 é falha de rede. A mensagem já vem pronta para mostrar na tela. */
 export class ApiError extends Error {
   readonly status: number;
@@ -29,9 +32,12 @@ export async function request<T>(
   path: string,
   { schema, method = 'GET', body }: RequestOptions<T>,
 ): Promise<T> {
-  const init: RequestInit = { method };
+  // Com este cabeçalho, o Cloudflare Access responde 401 à sessão vencida, e não com um
+  // redirecionamento que o fetch não consegue seguir.
+  const headers: Record<string, string> = { 'X-Requested-With': 'XMLHttpRequest' };
+  const init: RequestInit = { method, headers };
   if (body !== undefined) {
-    init.headers = { 'Content-Type': 'application/json' };
+    headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(body);
   }
 
@@ -40,6 +46,11 @@ export async function request<T>(
     response = await fetch(`/api${path}`, init);
   } catch {
     throw new ApiError(0, 'Sem conexão com o servidor.');
+  }
+
+  if (response.status === 401) {
+    window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+    throw new ApiError(401, 'Sua sessão terminou.');
   }
 
   const payload: unknown = await response.json().catch(() => undefined);

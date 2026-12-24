@@ -80,18 +80,17 @@ O arquivo segue `BackupSchema` e não leva ids nem o usuário. Dado novo do usu�
 
 ## Login
 
-A base segue o que o Carga já faz: Cloudflare Access na frente do Worker, com código enviado por e-mail. O Access manda um JWT em `Cf-Access-Jwt-Assertion`; o Worker o valida e procura o e-mail em `users`.
+Decidido em 24/12/2026: Cloudflare Access na frente do Worker, com código enviado por e-mail, como no Carga. A tela de entrar é a da Cloudflare, e a do protótipo não será construída. O Google pode ser ligado depois como provedor no próprio Access, sem mudar o código. O Access manda um JWT em `Cf-Access-Jwt-Assertion`; o Worker o valida e procura o e-mail em `users`.
 
 - Só `/api/saude` é aberta. Rotas novas entram depois do `authenticate` em `src/worker/app.ts`.
 - 401: sem token, token inválido ou Access não configurado. 403: e-mail sem usuário.
+- O client manda `X-Requested-With: XMLHttpRequest` para o Access responder 401 à sessão vencida, em vez de redirecionar. O 401 abre o `SessionExpiredNotice`, que recarrega a página para o login aparecer.
+- O manifest usa `crossorigin="use-credentials"`; sem os cookies, o Access não o entregaria.
 - No `pnpm dev` não existe Access, e o usuário é o `DEV_EMAIL`. Todo build desliga esse atalho (`__DEV_LOGIN__`, no `vite.config.ts`).
 
 ## Decisões pendentes
 
-| decisão | na base                                  | alternativa                                                                                  |
-| ------- | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Login   | Cloudflare Access com código por e-mail  | Login com Google. Dá para ligar o Google como provedor no próprio Access, sem mudar o código |
-| Banco   | D1, o mesmo tipo de banco do Carga       | Nenhuma em avaliação                                                                         |
-| GitHub  | Só a verificação automática em `.github` | Falta criar o repositório                                                                    |
-
-Com o Access, a tela de login é a da Cloudflare. A tela de entrar do protótipo, com e-mail e senha, não seria construída.
+| decisão | na base                                  | alternativa               |
+| ------- | ---------------------------------------- | ------------------------- |
+| Banco   | D1, o mesmo tipo de banco do Carga       | Nenhuma em avaliação      |
+| GitHub  | Só a verificação automática em `.github` | Falta criar o repositório |

@@ -85,19 +85,21 @@ Pronto quando:
 
 ## 8. Publicação
 
-Meça o tempo de CPU do backup no Worker publicado: o plano gratuito limita a 10 ms por requisição, e 3.000 respostas já custam uns 13 ms de leitura e validação num Mac. Se passar, reduza o arquivo; o `previousSchedule` de cada resposta é a maior parte.
-
-Antes, decida o login (`docs/ARQUITETURA.md`, "Decisões pendentes"). Os comandos com `remote` e o deploy só rodam com aprovação do Gabriel.
+Os ícones, o aviso de sessão vencida e a configuração já estão prontos. Falta publicar. Os comandos com `remote` e o deploy só rodam com aprovação do Gabriel.
 
 1. Entre com `pnpm --filter @flashcards/web exec wrangler login`.
-2. Crie o banco com `pnpm --filter @flashcards/web exec wrangler d1 create flashcards` e copie o `database_id` para `apps/web/wrangler.json`.
-3. Rode `db:migrate:remote` e `db:user:remote` com o e-mail real.
+2. Crie o banco com `pnpm --filter @flashcards/web exec wrangler d1 create flashcards` e copie o `database_id` para `apps/web/wrangler.json`. O banco local é guardado por esse id, então o `pnpm dev` passa a abrir um banco vazio: se houver palavras locais que importem, baixe antes o backup em Ajustes. Depois da troca, rode `db:migrate:local` e `db:user:local`.
+3. Rode `pnpm --filter @flashcards/web db:migrate:remote` e `USER_EMAIL=... USER_NAME=... pnpm --filter @flashcards/web db:user:remote`. O e-mail precisa ser o mesmo liberado no Access; com outro, a API responde 403.
 4. Publique com `pnpm --filter @flashcards/web run deploy`. Sem o Access configurado, a API responde 401.
-5. No painel da Cloudflare, em Workers & Pages, abra o Worker, vá em Settings > Domains & Routes e ative o Cloudflare Access. Libere só o seu e-mail.
-6. Copie o domínio do time e o AUD para `ACCESS_TEAM_DOMAIN` e `ACCESS_AUD`, em `apps/web/wrangler.json`, e publique de novo.
+5. No painel da Cloudflare, em Zero Trust > Integrations > Identity providers, confira se existe "One-time PIN" e, se não, adicione. Contas novas não vêm mais com ele.
+6. Em Workers & Pages, abra o Worker, vá na aba Access, ligue "Protect this Worker behind Access" com "All traffic" e aplique. A regra precisa liberar só o seu e-mail; se a tela só oferecer domínio, ajuste a política em Zero Trust > Access > Applications.
+7. Copie o domínio do time e o AUD da aplicação para `ACCESS_TEAM_DOMAIN` e `ACCESS_AUD`, em `apps/web/wrangler.json`, e publique de novo. Se o aviso de sessão vencida voltar logo depois do login, confira os dois valores e procure `auth:` nos logs do Worker.
+8. Meça o tempo de CPU do backup no Worker publicado: o plano gratuito limita a 10 ms por requisição, e 3.000 respostas já custam uns 13 ms de leitura e validação num Mac. Se passar, reduza o arquivo; o `previousSchedule` de cada resposta é a maior parte.
 
 Pronto quando:
 
 - Entrar com o e-mail liberado abre o app no celular e no computador, com o mesmo progresso.
 - Um e-mail não liberado não entra.
-- O manifest tem ícones e o app pode ser instalado na tela inicial.
+- O app pode ser instalado na tela inicial, com o ícone, já atrás do Access.
+- Com a sessão vencida, o app oferece entrar de novo.
+- O backup foi medido e cabe no limite de CPU.

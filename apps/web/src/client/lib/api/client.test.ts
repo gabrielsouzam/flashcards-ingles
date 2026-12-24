@@ -25,7 +25,7 @@ describe('request', () => {
     ).resolves.toEqual({ name: 'Gabriel' });
     expect(fetchMock).toHaveBeenCalledWith('/api/sessao', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/json' },
       body: '{"a":1}',
     });
   });
