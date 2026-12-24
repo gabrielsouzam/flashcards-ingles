@@ -25,9 +25,15 @@ const SESSION: ReviewSession = {
 };
 const EMPTY_SESSION: ReviewSession = { ...SESSION, currentCard: null, newCount: 0, reviewCount: 0 };
 
+/** Respostas da revisão, em ordem. O hábito tem o próprio teste e responde sempre igual. */
 function renderWith(...replies: Response[]) {
-  const fetchMock = vi.fn();
-  for (const reply of replies) fetchMock.mockResolvedValueOnce(reply);
+  const fetchMock = vi.fn((url: string) =>
+    Promise.resolve(
+      url === '/api/habito'
+        ? Response.json({ today: '2026-12-23', days: [] })
+        : (replies.shift() ?? Response.error()),
+    ),
+  );
   vi.stubGlobal('fetch', fetchMock);
   render(<TodayScreen />);
 }

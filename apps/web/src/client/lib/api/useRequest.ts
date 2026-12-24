@@ -26,7 +26,8 @@ export function useRequest<T>(path: string, schema: z.ZodType<T>) {
         if (isCurrent) setState({ data, error: null });
       },
       (error: unknown) => {
-        if (isCurrent) setState({ data: null, error: getErrorMessage(error) });
+        // Se já havia dado, ele continua na tela, com o que a pessoa estiver digitando.
+        if (isCurrent) setState(({ data }) => ({ data, error: getErrorMessage(error) }));
       },
     );
     return cancel;

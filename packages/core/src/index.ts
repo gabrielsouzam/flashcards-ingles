@@ -11,6 +11,8 @@ export {
 } from './dates';
 export { buildImportPreview, changeImportTarget, toImportedWords } from './import-preview';
 export type { ImportPreviewItem } from './import-preview';
+export { buildHabitCalendar } from './habit-week';
+export type { HabitCalendarDay, HabitDayStatus } from './habit-week';
 export { formatInterval } from './interval';
 export { parseLesson } from './lesson-parser';
 export type { ParsedLesson, ParsedWord, StrayLine } from './lesson-parser';
@@ -21,8 +23,8 @@ export { previewReview, scheduleReview } from './scheduler';
 export type { ReviewContext } from './scheduler';
 export { BackupSchema, RestoreResultSchema } from './schemas/backup';
 export type { Backup, BackupWord, RestoreResult } from './schemas/backup';
-export { HABIT_KINDS } from './schemas/habit';
-export type { HabitKind } from './schemas/habit';
+export { HABIT_KINDS, HabitDetailsSchema, HabitWeekSchema } from './schemas/habit';
+export type { HabitDay, HabitDetails, HabitKind, HabitWeek } from './schemas/habit';
 export {
   DEFAULT_NEW_CARDS_PER_DAY,
   MAX_NEW_CARDS_PER_DAY,

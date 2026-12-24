@@ -59,6 +59,15 @@ A mesma palavra pode existir duas vezes, com sentidos diferentes: não crie índ
 
 A fila é montada de novo a cada pedido; a tela não guarda uma cópia. A resposta leva o `reps` do cartão mostrado: se ele já mudou em outra aba, a API responde 409 e a tela recarrega; repetir a mesma nota só confirma a que foi gravada. A checagem vem antes da gravação, fora da transação: duas abas no mesmo instante ainda poderiam gravar duas respostas.
 
+## Rotas do hábito
+
+| rota                               | faz                                             |
+| ---------------------------------- | ----------------------------------------------- |
+| `GET /api/habito`                  | o dia atual e os dias cumpridos na semana       |
+| `PUT` e `DELETE /api/habito/:data` | marca, muda ou desmarca hoje e devolve a semana |
+
+A data vai na URL para uma tela aberta desde ontem não marcar o dia errado: se ela não for hoje, a API responde 409. No client, `useDailyRefresh` busca de novo ao voltar à página e quando o dia vira.
+
 ## Rotas de ajustes e backup
 
 | rota                         | faz                                                             |

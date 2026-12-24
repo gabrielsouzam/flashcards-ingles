@@ -57,6 +57,7 @@ Termo novo entra aqui antes de entrar no código.
 | repetida                  | duplicate                            |
 | palavra a atualizar       | targetId, existingWordId             |
 | hábito diário             | habit (`video`, `podcast`)           |
+| dia cumprido, semana      | habitDay, habitWeek                  |
 | hoje (tela)               | today                                |
 
 ## TypeScript

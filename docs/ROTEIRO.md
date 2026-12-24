@@ -12,7 +12,7 @@ Cada etapa é uma sessão do Claude Code (`/etapa N`). Marque como feita ao term
 | 4. Navegação e tela Importar  | 3          | [x]    |
 | 5. Revisão e tela Hoje        | 4          | [x]    |
 | 6. Palavras, ajustes e backup | 4          | [x]    |
-| 7. Hábito diário              | 5          | [ ]    |
+| 7. Hábito diário              | 5          | [x]    |
 | 8. Publicação                 | 5, 6, 7    | [ ]    |
 
 ## 1. Leitura do TXT e resposta

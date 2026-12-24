@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { CARD_KINDS, CardScheduleSchema, REVIEW_RATINGS } from './cards';
-import { HABIT_KINDS } from './habit';
+import { HabitDaySchema } from './habit';
 import { SettingsSchema } from './settings';
 
 const BackupReviewSchema = z.object({
@@ -35,9 +35,7 @@ export const BackupSchema = z.object({
   exportedAt: z.iso.datetime(),
   settings: SettingsSchema,
   words: z.array(BackupWordSchema),
-  habitDays: z.array(
-    z.object({ date: z.iso.date(), kind: z.enum(HABIT_KINDS), source: z.string() }),
-  ),
+  habitDays: z.array(HabitDaySchema),
 });
 export type Backup = z.infer<typeof BackupSchema>;
 
