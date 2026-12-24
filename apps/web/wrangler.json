@@ -13,14 +13,14 @@
     "run_worker_first": ["/api/*"]
   },
   "vars": {
-    "ACCESS_TEAM_DOMAIN": "PREENCHER_COM_O_DOMINIO_DO_TIME",
+    "ACCESS_TEAM_DOMAIN": "rapid-morning-ee03.cloudflareaccess.com",
     "ACCESS_AUD": "PREENCHER_COM_O_AUD_DA_APLICACAO"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "flashcards",
-      "database_id": "PREENCHER_COM_O_ID_DO_BANCO",
+      "database_id": "244938b7-9ff0-4f29-a835-e36725e49e85",
       "migrations_dir": "./src/worker/db/migrations"
     }
   ]

@@ -85,7 +85,7 @@ Pronto quando:
 
 ## 8. Publicação
 
-Os ícones, o aviso de sessão vencida e a configuração já estão prontos. Falta publicar. Os comandos com `remote` e o deploy só rodam com aprovação do Gabriel.
+Os passos 1 a 4 foram feitos em 24/12/2026: o app está em https://flashcards.carga-app.workers.dev, com o banco e o usuário criados. O domínio do time, igual ao do Carga, já está na configuração. Faltam ligar o Access e preencher o AUD. Os comandos com `remote` e o deploy só rodam com aprovação do Gabriel.
 
 1. Entre com `pnpm --filter @flashcards/web exec wrangler login`.
 2. Crie o banco com `pnpm --filter @flashcards/web exec wrangler d1 create flashcards` e copie o `database_id` para `apps/web/wrangler.json`. O banco local é guardado por esse id, então o `pnpm dev` passa a abrir um banco vazio: se houver palavras locais que importem, baixe antes o backup em Ajustes. Depois da troca, rode `db:migrate:local` e `db:user:local`.

@@ -90,7 +90,6 @@ Decidido em 24/12/2026: Cloudflare Access na frente do Worker, com código envia
 
 ## Decisões pendentes
 
-| decisão | na base                                  | alternativa               |
-| ------- | ---------------------------------------- | ------------------------- |
-| Banco   | D1, o mesmo tipo de banco do Carga       | Nenhuma em avaliação      |
-| GitHub  | Só a verificação automática em `.github` | Falta criar o repositório |
+| decisão | na base                            | alternativa          |
+| ------- | ---------------------------------- | -------------------- |
+| Banco   | D1, o mesmo tipo de banco do Carga | Nenhuma em avaliação |
