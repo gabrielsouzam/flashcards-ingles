@@ -14,7 +14,7 @@
   },
   "vars": {
     "ACCESS_TEAM_DOMAIN": "rapid-morning-ee03.cloudflareaccess.com",
-    "ACCESS_AUD": "PREENCHER_COM_O_AUD_DA_APLICACAO"
+    "ACCESS_AUD": "4c33779db02fffd308b5e47fe1fbc1f3bf82ae12ee7562da84c20a377e34fbb8"
   },
   "d1_databases": [
     {

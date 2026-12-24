@@ -85,14 +85,14 @@ Pronto quando:
 
 ## 8. Publicação
 
-Os passos 1 a 4 foram feitos em 24/12/2026: o app está em https://flashcards.carga-app.workers.dev, com o banco e o usuário criados. O domínio do time, igual ao do Carga, já está na configuração. Faltam ligar o Access e preencher o AUD. Os comandos com `remote` e o deploy só rodam com aprovação do Gabriel.
+Os passos 1 a 7 foram feitos em 24/12/2026: o app está em https://flashcards.carga-app.workers.dev, com o banco e o usuário criados. O domínio do time, igual ao do Carga, já está na configuração. Falta conferir a lista abaixo no app publicado. Os comandos com `remote` e o deploy só rodam com aprovação do Gabriel.
 
 1. Entre com `pnpm --filter @flashcards/web exec wrangler login`.
 2. Crie o banco com `pnpm --filter @flashcards/web exec wrangler d1 create flashcards` e copie o `database_id` para `apps/web/wrangler.json`. O banco local é guardado por esse id, então o `pnpm dev` passa a abrir um banco vazio: se houver palavras locais que importem, baixe antes o backup em Ajustes. Depois da troca, rode `db:migrate:local` e `db:user:local`.
 3. Rode `pnpm --filter @flashcards/web db:migrate:remote` e `USER_EMAIL=... USER_NAME=... pnpm --filter @flashcards/web db:user:remote`. O e-mail precisa ser o mesmo liberado no Access; com outro, a API responde 403.
 4. Publique com `pnpm --filter @flashcards/web run deploy`. Sem o Access configurado, a API responde 401.
 5. No painel da Cloudflare, em Zero Trust > Integrations > Identity providers, confira se existe "One-time PIN" e, se não, adicione. Contas novas não vêm mais com ele.
-6. Em Workers & Pages, abra o Worker, vá na aba Access, ligue "Protect this Worker behind Access" com "All traffic" e aplique. A regra precisa liberar só o seu e-mail; se a tela só oferecer domínio, ajuste a política em Zero Trust > Access > Applications.
+6. Em Zero Trust > Access > Applications, crie uma aplicação self-hosted com o Worker `flashcards` como destino (produção e previews) e uma política Allow só com o seu e-mail. A aba Access do Worker, que a documentação cita, não apareceu no painel.
 7. Copie o domínio do time e o AUD da aplicação para `ACCESS_TEAM_DOMAIN` e `ACCESS_AUD`, em `apps/web/wrangler.json`, e publique de novo. Se o aviso de sessão vencida voltar logo depois do login, confira os dois valores e procure `auth:` nos logs do Worker.
 8. Meça o tempo de CPU do backup no Worker publicado: o plano gratuito limita a 10 ms por requisição, e 3.000 respostas já custam uns 13 ms de leitura e validação num Mac. Se passar, reduza o arquivo; o `previousSchedule` de cada resposta é a maior parte.
 
